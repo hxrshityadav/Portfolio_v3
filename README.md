@@ -1,103 +1,61 @@
-# Harshit Yadav — Portfolio
+# hey, i'm aditya
 
-My personal site: who I am, what I'm building, and what I write about.
+this is my portfolio and a record of how i think about shipping products.
 
-**Live:** [harshityadav.dev](https://harshityadav.dev)
+i help early-stage founders launch scoped saas mvps. my sweet spot is auth, billing, dashboards, admin tools, and the first core workflow that needs to get into users' hands quickly.
 
-Built with Next.js 15 (App Router), React 19, TypeScript and Tailwind CSS v4. Deployed on Vercel.
+the site is open source because i want the work to be inspectable, reusable, and easy to learn from.
 
----
+## the stack
 
-## What's on the site
+built with the tools i use for actual product work
 
-| Page        | What it shows                                                                             |
-| ----------- | ----------------------------------------------------------------------------------------- |
-| `/`         | Intro, projects, GitHub contribution graph, skills, latest writing                        |
-| `/projects` | [ResuMate](https://resumate.harshityadav.dev) and [Snipr](https://snipr.harshityadav.dev) |
-| `/blog`     | Essays written in MDX, plus posts pulled from my Medium feed                              |
-| `/resume`   | Embedded résumé with a download link                                                      |
-| `/contact`  | Contact form (Web3Forms and/or Telegram)                                                  |
-| `/gears`    | Hardware and tools I use                                                                  |
-| `/links`    | Link-in-bio page (not indexed)                                                            |
+- **next.js 16** (app router)
+- **tailwind css v4** + **shadcn ui**
+- **typescript**
+- **motion** for animations
 
-Also included:
+## run it locally
 
-- **Command palette:** press `/` anywhere to jump between pages.
-- **SEO:** canonical URLs, sitemap, robots, JSON-LD, `llms.txt`, and a preview card for each page in `public/meta/`.
-- **Visitor count** from Vercel Web Analytics.
-- Light and dark themes, view transitions and smooth scrolling.
-
----
-
-## Run it locally
-
-Requires Node.js 20+.
+clone the repo and install dependencies
 
 ```bash
-git clone https://github.com/hxrshityadav/Portfolio_V2.git
-cd Portfolio_V2
+git clone https://github.com/AdityaKodez/adityaojha.git
+cd adityaojha
 npm install
 npm run dev
 ```
 
-Then open [http://localhost:3000](http://localhost:3000).
+go to [http://localhost:3000](http://localhost:3000) and check it out.
 
-### Environment variables
+## the component registry
 
-None are needed to run the site. Copy `.env.example` to `.env.local` to turn on the optional features:
+every component under `/components` is published as a [shadcn](https://ui.shadcn.com) registry, so you can install it into your own project instead of copying files.
 
-| Variable                                   | Used for                                                       |
-| ------------------------------------------ | -------------------------------------------------------------- |
-| `NEXT_PUBLIC_URL`                          | Canonical URL override (defaults to the Vercel production URL) |
-| `VERCEL_ANALYTICS_TOKEN`, `VERCEL_TEAM_ID` | Visitor count on the site                                      |
-| `WEB3FORMS_ACCESS_KEY`                     | Contact form delivery by email                                 |
-| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`   | Contact form delivery to Telegram                              |
-
----
-
-## Scripts
-
-| Command             | What it does                                     |
-| ------------------- | ------------------------------------------------ |
-| `npm run dev`       | Dev server with Turbopack                        |
-| `npm run build`     | Production build                                 |
-| `npm run start`     | Serve the production build                       |
-| `npm run lint`      | ESLint                                           |
-| `npm run format`    | Prettier                                         |
-| `npm run knip`      | Find unused files, exports and dependencies      |
-| `npm run seo:check` | Validate canonicals, sitemap and structured data |
-
-After a build, `node scripts/check-rendered-seo.mjs` checks the rendered HTML meta tags.
-
----
-
-## Where things live
-
-```text
-src/
-├── app/            # Routes, API handlers (contact, github-contributions, visitors), sitemap, robots, llms.txt
-├── components/     # Page sections and shared UI
-├── config/         # Site content: Hero, Projects, Gears, About, Meta, Footer, links…
-├── data/blog/      # Blog posts (MDX)
-└── lib/            # Blog, Medium and project loaders, SEO helpers
-public/
-├── meta/           # Social preview images (1200×630)
-├── project/        # Project screenshots
-└── blog/           # Blog cover images
+```bash
+npx shadcn@latest add @akoder/dotted-world-map
 ```
 
-Most content changes only touch `src/config/`:
+the `@akoder` namespace is published in the official shadcn directory, so the cli resolves it with no setup. replace `dotted-world-map` with any item from `registry.json`.
 
-- **`Hero.tsx`**: name, avatar, bio, skills, social links
-- **`Projects.tsx`**: project cards
-- **`Gears.tsx`**: hardware and tools
-- **`Meta.tsx`**: page titles, descriptions and preview images
-- **`Resume.ts`**: résumé link
+`registry.json` at the repo root is the source of truth. after editing a component or adding a new one, rebuild the served json files
 
-To add a blog post, create an `.mdx` file in `src/data/blog/` with `title`, `description`, `image`, `tags`, `date` and `isPublished` in the frontmatter.
+```bash
+npm run registry:build
+```
 
----
+this writes `public/r/registry.json` (the index) and one file per item. commit the output — it is served statically.
 
-## License
+## contact
 
-MIT. This site started from an open-source portfolio template; see [LICENSE](LICENSE).
+if you have a product idea, a clear user, and a realistic deadline, reach out.
+dm me on [twitter](https://x.com/AdiKodez) or [email me](mailto:adityakodez@gmail.com).
+
+if you found this useful maybe [buy me a coffee](https://buymeacoffee.com/adiKodez)
+
+cheers
+aditya
+
+## license
+
+this project is licensed under the [MIT License](./LICENSE).
