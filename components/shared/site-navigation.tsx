@@ -4,7 +4,7 @@ import { useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Plus } from "@/components/shared/site-icons";
-import { getNavigationIcon } from "@/components/showcase/component-icons";
+import { PortfolioSticker, type NavigationStickerName } from "@/components/shared/portfolio-sticker";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { navigationConfig, navigationItems } from "@/config/navigation";
 import type { SiteNavigationItem } from "@/config/types";
@@ -16,9 +16,22 @@ export function isNavigationItemActive(item: SiteNavigationItem, pathname: strin
   return pathname === path || (path !== "/" && pathname.startsWith(`${path}/`));
 }
 
+const navigationStickers: Record<SiteNavigationItem["icon"], NavigationStickerName> = {
+  home: "nav-home",
+  blog: "nav-blog",
+  projects: "folder",
+  resume: "nav-resume",
+};
+
+function createNavigationIcon(name: NavigationStickerName) {
+  return function NavigationIcon({ className }: { className?: string }) {
+    return <PortfolioSticker name={name} className={className} />;
+  };
+}
+
 export const siteNavigationItems = navigationItems.map((item) => ({
   ...item,
-  Icon: getNavigationIcon(item.icon),
+  Icon: createNavigationIcon(navigationStickers[item.icon]),
 }));
 
 export function SiteNavigationMenu() {

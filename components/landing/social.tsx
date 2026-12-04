@@ -8,17 +8,17 @@ import { socialSectionConfig, socialsConfig } from "@/config/socials";
 import type { SocialIcon, SocialLink } from "@/config/types";
 import { trackEvent } from "@/lib/analytics";
 import { playCopySound } from "@/lib/copy-sound";
-import Peerlist from "@/public/peerlist";
 import Gmail from "@/public/stacks/gmail";
 import X from "@/public/x-icon";
 import { Kbd } from "@/components/ui/kbd";
-import { FaReddit } from "react-icons/fa";
+import { FaLinkedin, FaYoutube } from "react-icons/fa";
+import { SiInstagram, SiMedium, SiSubstack } from "react-icons/si";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { CopyStatusIcon } from "@/components/showcase/copy-status-icon";
+import { CopyStatusIcon } from "@/components/shared/copy-status-icon";
 
 const sortedSocials = socialsConfig
   .filter((item) => item.enabled !== false)
@@ -38,16 +38,18 @@ function SocialIconNode({
       );
     case "x":
       return <X size={String(size)} color="currentColor" />;
-    case "peerlist":
-      return <Peerlist size={String(size)} />;
-    case "discord":
-      return (
-        <Image src="/discord.svg" alt="Discord" width={size} height={size} />
-      );
+    case "linkedin":
+      return <FaLinkedin size={size} color="#0A66C2" />;
     case "gmail":
       return <Gmail size={String(size)} />;
-    case "reddit":
-      return <FaReddit size={size} className="fill-orange-500" />;
+    case "instagram":
+      return <SiInstagram size={size} color="#E4405F" />;
+    case "youtube":
+      return <FaYoutube size={size} color="#FF0000" />;
+    case "medium":
+      return <SiMedium size={size} color="currentColor" />;
+    case "substack":
+      return <SiSubstack size={size} color="#FF6719" />;
     default:
       return null;
   }

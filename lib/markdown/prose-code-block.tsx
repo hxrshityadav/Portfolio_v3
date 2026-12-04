@@ -8,7 +8,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { CopyStatusIcon } from "@/components/showcase/copy-status-icon";
+import { CopyStatusIcon } from "@/components/shared/copy-status-icon";
 
 /**
  * Wraps a markdown-rendered <pre> with a copy button. The <pre> arrives via

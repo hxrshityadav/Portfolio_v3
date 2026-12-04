@@ -20,11 +20,12 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://va.vercel-scripts.com https://us-assets.i.posthog.com https://eu-assets.i.posthog.com https://talvess.vercel.app`,
+      `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://va.vercel-scripts.com`,
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https://i.scdn.co https://cdn.discordapp.com https://wsrv.nl https://flagcdn.com https://us.i.posthog.com https://eu.i.posthog.com",
+      "img-src 'self' data: blob: https://miro.medium.com https://cdn-images-1.medium.com",
       "font-src 'self' data:",
-      "connect-src 'self' https://api.github.com https://va.vercel-scripts.com https://vitals.vercel-insights.com https://us.i.posthog.com https://us-assets.i.posthog.com https://eu.i.posthog.com https://eu-assets.i.posthog.com https://talvess.vercel.app",
+      "connect-src 'self' https://api.github.com https://va.vercel-scripts.com https://vitals.vercel-insights.com",
+      "frame-src https://drive.google.com",
       "frame-ancestors 'self'",
       "base-uri 'self'",
       "form-action 'self'",
@@ -35,16 +36,11 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/**": ["./lib/fonts/**/*"],
-    "/opengraph-image": ["./public/images/og/home.png"],
     "/**/opengraph-image": ["./public/images/og/clouds.png", "./public/favicon.svg"],
   },
   images: {
     formats: ["image/avif", "image/webp"],
-    remotePatterns: [
-      { hostname: "i.scdn.co" },
-      { hostname: "cdn.discordapp.com" },
-      { hostname: "wsrv.nl" },
-    ],
+    remotePatterns: [],
   },
   experimental: {
     agentUpgrade: "security",
@@ -55,7 +51,6 @@ const nextConfig: NextConfig = {
       "motion",
       "radix-ui",
       "@base-ui/react",
-      "trazo-stickers",
       "scribbles-icons",
     ],
   },
@@ -77,14 +72,6 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/images/:path*",
-        headers: staticAssetCache,
-      },
-      {
-        source: "/testimonial/:path*",
-        headers: staticAssetCache,
-      },
-      {
-        source: "/sponsors/:path*",
         headers: staticAssetCache,
       },
     ];

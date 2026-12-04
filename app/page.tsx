@@ -1,20 +1,14 @@
 import dynamic from "next/dynamic";
 import { About } from "@/components/landing/about";
-import { Bookmarks } from "@/components/landing/bookmarks";
-import { Bookshelf } from "@/components/landing/bookshelf";
-import { Certifications } from "@/components/landing/certifications";
-import { ComponentHighlights } from "@/components/landing/component-highlights";
 import { Footer } from "@/components/landing/footer";
 import { GitHubSection } from "@/components/landing/github-section";
 import { Hero } from "@/components/landing/hero";
-import { Insights } from "@/components/landing/insights";
 import { ProfileBanner } from "@/components/landing/profile-banner";
 import { GitSkeleton } from "@/components/skeletons/github-skeleton";
 import { Skills } from "@/components/landing/skills";
 import { PixelDissolve } from "@/components/ui/pixel-dissolve";
 import { SideNote } from "@/components/shared/side-note";
 import { projectsConfig, projectsSectionConfig } from "@/config/projects";
-import { getEnabledBooks } from "@/config/books";
 import { sectionNotes } from "@/config/section-notes";
 import { siteConfig } from "@/config/site";
 import type { SectionId } from "@/config/types";
@@ -28,12 +22,6 @@ const HomeProjectExplorer = dynamic(() =>
   ),
 );
 const Social = dynamic(() => import("@/components/landing/social"));
-const SponsorsSection = dynamic(() =>
-  import("@/components/landing/sponsors").then((mod) => mod.SponsorsSection),
-);
-const Testimonials = dynamic(() =>
-  import("@/components/landing/testimonials").then((mod) => mod.Testimonials),
-);
 const HomeSectionRail = dynamic(() =>
   import("@/components/landing/home-section-rail").then(
     (mod) => mod.HomeSectionRail,
@@ -59,28 +47,18 @@ const explorerProjects: ProjectExplorerItem[] = projectsConfig.map(
   }),
 );
 
-// Disabled sections (experience, services, workflow, contact) are intentionally
-// omitted here so Turbopack does not include their client chunks in `/` while
-// their sectionFlags remain false. Re-add a factory here when enabling one.
 const staticSections: Partial<
   Record<Exclude<SectionId, "github">, () => ReactElement>
 > = {
   socials: () => <Social />,
   skills: () => <Skills />,
   about: () => <About />,
-  testimonials: () => <Testimonials />,
   projects: () => (
     <HomeProjectExplorer
       projects={explorerProjects}
       title={projectsSectionConfig.title}
     />
   ),
-  components: () => <ComponentHighlights />,
-  bookmarks: () => <Bookmarks />,
-  bookshelf: () => <Bookshelf books={getEnabledBooks()} />,
-  certifications: () => <Certifications />,
-  insights: () => <Insights />,
-  sponsors: () => <SponsorsSection />,
 };
 
 export default function Home() {

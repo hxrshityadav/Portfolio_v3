@@ -1,17 +1,16 @@
 import { BottomNav } from "@/components/landing/bottom-nav";
 import { BackToTop } from "@/components/shared/back-to-top";
 import { FrameGutters } from "@/components/shared/frame-gutters";
-import { PostHogProvider } from "@/components/shared/posthog-provider";
 import { SiteHeader } from "@/components/shared/site-header";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { heroConfig } from "@/config/hero";
 import { siteConfig } from "@/config/site";
+import { skillsConfig } from "@/config/skills";
 import { socialsConfig } from "@/config/socials";
 import { cn } from "@/lib/utils";
 import { Analytics } from "@vercel/analytics/next";
 import { Metadata, Viewport } from "next";
-import Script from "next/script";
 import { DM_Sans, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
@@ -98,8 +97,6 @@ export const metadata: Metadata = {
   },
 };
 
-const portfolioProfileUrl = "https://portfolios.here/aditya-ojha";
-
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -118,28 +115,21 @@ const jsonLd = {
       "@id": `${siteConfig.meta.url}/#person`,
       name: siteConfig.personal.fullName,
       url: siteConfig.meta.url,
-      jobTitle: "Product Engineer and SaaS Builder",
+      jobTitle: "Software Developer",
       description: heroConfig.description,
-      knowsAbout: [
-        "Next.js",
-        "TypeScript",
-        "React",
-        "Prisma",
-        "Tailwind CSS",
-        "Node.js",
-        "PostgreSQL",
-        "AWS",
-      ],
+      knowsAbout: skillsConfig.map((skill) => skill.name),
+      homeLocation: {
+        "@type": "Place",
+        name: siteConfig.personal.location.label,
+      },
       sameAs: [
         ...socialsConfig.flatMap((profile) =>
           profile.enabled !== false && profile.action === "external" && profile.href
             ? [profile.href]
             : [],
         ),
-        "https://linkedin.com/in/adityakodez",
-        portfolioProfileUrl,
       ],
-      image: `${siteConfig.meta.url}/profile.png`,
+      image: `${siteConfig.meta.url}${siteConfig.personal.avatar.src}`,
     },
   ],
 };
@@ -160,7 +150,6 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <link rel="me" href={portfolioProfileUrl} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -174,7 +163,6 @@ export default function RootLayout({
         </noscript>
         <ThemeProvider>
           <TooltipProvider>
-            <PostHogProvider>
               <div data-site-chrome="" className="contents">
                 <SiteHeader />
                 <FrameGutters />
@@ -188,15 +176,9 @@ export default function RootLayout({
                   <BackToTop />
                 </div>
               </div>
-            </PostHogProvider>
           </TooltipProvider>
         </ThemeProvider>
         <Analytics />
-        <Script
-          strategy="lazyOnload"
-          src="https://talvess.vercel.app/script.js"
-          data-website-id="60de5aa9-eea8-4f05-b1d6-8a3d244d5644"
-        />
       </body>
     </html>
   );

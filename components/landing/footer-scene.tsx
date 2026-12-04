@@ -9,8 +9,6 @@ import {
   type ReactNode,
 } from "react";
 import dynamic from "next/dynamic";
-import { DiscordStatus } from "@/components/landing/discord-status";
-import { TrazoColophon } from "@/components/landing/trazo-colophon";
 import { SiteSticker } from "@/components/shared/site-sticker";
 import { footerClientConfig as footerConfig } from "@/config/site-client";
 import styles from "./footer-scene.module.css";
@@ -21,7 +19,7 @@ const FooterEarth = dynamic(
   { ssr: false },
 );
 
-export function FooterScene({ children }: { children: ReactNode }) {
+export function FooterScene({ children }: { children?: ReactNode }) {
   const stackRef = useRef<HTMLDivElement>(null);
   const earthStageRef = useRef<HTMLDivElement>(null);
   const earthParallaxRef = useRef<HTMLDivElement>(null);
@@ -140,14 +138,6 @@ export function FooterScene({ children }: { children: ReactNode }) {
 
         <div
           data-reveal=""
-          className={`${styles.item} mt-7 w-full max-w-[19rem]`}
-          style={{ "--item-delay": "160ms" } as CSSProperties}
-        >
-          <DiscordStatus />
-        </div>
-
-        <div
-          data-reveal=""
           className={`${styles.item} mt-5 flex flex-col items-center gap-1 sm:flex-row sm:gap-6`}
           style={{ "--item-delay": "320ms" } as CSSProperties}
         >
@@ -168,7 +158,14 @@ export function FooterScene({ children }: { children: ReactNode }) {
           className={`${styles.item} mt-4`}
           style={{ "--item-delay": "480ms" } as CSSProperties}
         >
-          <TrazoColophon />
+          <a
+            href="https://github.com/AdityaKodez/adityaojha"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-[11px] tracking-[0.06em] text-muted-foreground/70 underline decoration-border underline-offset-4 transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          >
+            Design adapted from Aditya Ojha&apos;s open-source portfolio (MIT)
+          </a>
         </div>
       </div>
 

@@ -6,144 +6,117 @@ export const projectsSectionConfig = {
   sourceButtonLabel: "Source code",
 };
 
+/**
+ * Every project on the site comes from this list: the Work section on the
+ * home page, /projects, and each /project/[id] case study (`content`,
+ * written in Markdown). Descriptions follow each repository's README.
+ */
 export const projectsConfig: Project[] = [
   {
-    id: "trazo",
-    title: "Trazo",
-    tagline: "Hand-drawn crayon SVG stickers",
+    id: "resumate",
+    title: "ResuMate",
+    tagline: "AI resume builder",
     description:
-      "Hand-drawn wax-crayon SVG stickers you can recolor live, copy, or install from npm.",
-    content:
-      "A collection of 71 chunky crayon stickers including sea creatures, cats, arrows, stars, clouds and emphasis marks. Recolor them live on the interactive canvas, copy clean SVGs or install trazo-stickers in React.",
-    image: "/trazo.png",
-    imageAlt: "Trazo homepage",
-    imageTone: "light",
-    liveUrl: "https://trazo.akoder.xyz",
-    githubUrl: "https://github.com/AdityaKodez/trazo",
-    npmPackage: "trazo-stickers",
-    tags: ["React", "SVG", "Design", "Open Source"],
+      "Generates, tailors and ATS-checks resumes with AI, with a React front end and a Spring Boot API.",
+    content: `ResuMate helps people write a resume and fit it to a specific job. It generates a resume from the facts a candidate gives it, improves single sections, tailors an existing resume to a job description, and runs an ATS-style check.
+
+## What it does
+
+- **Generate** a resume from a plain-text description of your background.
+- **Improve** one section at a time: summary, experience or projects.
+- **Target** an existing resume at a job description and role.
+- **ATS check** a resume, optionally against a job description.
+- **Import** a PDF, PNG or JPEG: embedded PDF text is extracted, and scanned files go through Tesseract OCR.
+- **Export** to PDF, DOCX or Markdown, with resume templates.
+
+## How it's built
+
+- **Front end:** React 19 with Vite.
+- **API:** Java 21 and Spring Boot 3.5.
+- **Auth and storage:** verified Supabase JWTs, with each user's resumes stored under their own account in PostgreSQL.
+- **Quotas:** daily limits kept atomically in Redis.
+- **AI providers:** Gemini first, with Groq, OpenRouter and Cohere adapters as fallbacks. Each provider has its own timeouts, retries and circuit breaker, and output is typed and validated.
+
+When every provider is down, the API returns an error. It never makes up a sample resume.`,
+    image: "/projects/resumate-dark.png",
+    imageAlt: "ResuMate home page: Build your best resume",
+    imageTone: "dark",
+    liveUrl: "https://resumate.harshityadav.dev",
+    githubUrl: "https://github.com/hxrshityadav/ResuMate",
+    tags: ["React", "Spring Boot", "Java", "Supabase", "Redis", "AI"],
     year: 2026,
-    status: "new",
-    category: "Open source",
+    status: "building",
+    category: "AI",
     order: 1,
     enabled: true,
   },
   {
-    id: "talvess",
-    title: "Talvess",
-    tagline: "Cookieless web analytics",
+    id: "snipr",
+    title: "Snipr",
+    tagline: "URL shortener with analytics",
     description:
-      "Cookieless analytics that shows where visitors come from and what they do next.",
-    content:
-      "Pageviews, sources, funnels, revenue and Web Vitals in one dashboard, with GitHub deploys marked on the timeline. It also runs the analytics on this site.",
-    image: "/talvess.png",
-    imageAlt: "Talvess homepage",
+      "Shortens links, makes QR codes and tracks clicks, on a Spring Boot API with JWT auth.",
+    content: `Snipr is a full-stack URL shortener and link manager.
+
+## What it does
+
+- Shortens long URLs, with optional custom aliases.
+- Generates a QR code for any link.
+- Redirects with HTTP 302 and records each click.
+- Shows click counts and device data on an analytics dashboard, over a chosen date range.
+- Offers Free, Pro and Business plans, with Razorpay payments and webhooks.
+- Supports multiple languages through i18next.
+
+## How it's built
+
+- **Front end:** React 18 with Vite, Tailwind CSS, React Router, React Query, Framer Motion, and Chart.js / Recharts for charts.
+- **API:** Spring Boot 3 on Java 17, with Spring Security, stateless JWT auth and BCrypt password hashing.
+- **Data:** Spring Data JPA / Hibernate on PostgreSQL (MySQL also works).
+- **Infrastructure:** Docker and Docker Compose. The API runs on Heroku and the front end on Vercel.`,
+    image: "/projects/snipr-dark.png",
+    imageAlt: "Snipr home page: Shorten links. Track clicks.",
     imageTone: "dark",
-    liveUrl: "https://talvess.app",
-    tags: ["Analytics", "SaaS", "Next.js", "Privacy"],
+    liveUrl: "https://snipr.harshityadav.dev",
+    githubUrl: "https://github.com/hxrshityadav/URL_Shortener",
+    tags: ["React", "Spring Boot", "Java", "PostgreSQL", "JWT"],
     year: 2026,
     status: "shipped",
-    category: "Analytics",
+    category: "Full stack",
     order: 2,
     enabled: true,
   },
   {
-    id: "rixel",
-    title: "Rixel",
-    tagline: "AI code security scanner",
+    id: "reel-finisher",
+    title: "Reel Finisher",
+    tagline: "Media tools that run in the browser",
     description:
-      "Scans AI-generated apps for security and design flaws, then opens the fix pull request.",
-    content:
-      "Connects to GitHub, finds exposed secrets, disabled Row Level Security and open API routes, and explains each one in plain English. Built for founders shipping with v0, Lovable and Bolt.",
-    image: "/rixel.png",
-    imageAlt: "Rixel homepage",
-    imageTone: "light",
-    faviconTone: "dark",
-    liveUrl: "https://rixel.tech",
-    tags: ["AI", "Security", "Design", "SaaS", "Developer Tools"],
-    year: 2026,
-    status: "shipped",
-    category: "Developer tools",
-    order: 3,
-    enabled: true,
-  },
-  {
-    id: "aura",
-    title: "Aura",
-    tagline: "AI study planner",
-    description:
-      "A daily study plan built from your exam goal, syllabus progress and energy.",
-    content:
-      "The backend ranks what to study, then the model arranges study, revision and tests for the day. Made for students preparing for competitive exams.",
-    image: "/aura.png",
-    imageAlt: "Aura homepage",
+      "30 free photo, video and audio tools that process files on your device. Nothing is uploaded.",
+    content: `Reel Finisher is a set of free photo, video and audio tools that run entirely in the browser. Files are processed on the device with WebCodecs, canvas and Web Workers, so nothing is uploaded, no account is needed and exports have no watermark.
+
+## What it does
+
+- **Photo:** compress, convert and resize images, HEIC to JPG, background removal, passport photos.
+- **Video:** compress (including to a target size), trim, convert to MP4, remove audio, video to GIF, text to video, image to video.
+- **Audio:** convert, extract, cut, boost volume, audio to video, text to speech, PDF to audio, noise removal, vocal and music removal.
+- **AI:** transcription, video translation, dubbing and lecture-to-notes, using local models (Whisper, SpeechT5, U²-Net-p, RNNoise). Models download only after the visitor agrees.
+
+A Command Center lets you pin tools and come back to recent ones.
+
+## How it's built
+
+- Next.js and React, with a single tool catalog as the source of truth.
+- WebCodecs, canvas and Web Workers for on-device processing.
+- Zod for validation.`,
+    image: "/projects/reel-finisher.png",
+    imageAlt: "Reel Finisher home page",
     imageTone: "dark",
-    faviconTone: "light",
-    liveUrl: "https://aura.akoder.xyz",
-    githubUrl: "https://github.com/AdityaKodez/starter",
-    tags: ["Next.js", "AI", "TypeScript", "Education"],
+    liveUrl: "https://ai-native-editor.vercel.app",
+    githubUrl: "https://github.com/hxrshityadav/AI_Native_Editor",
+    tags: ["Next.js", "JavaScript", "WebCodecs", "Web Workers", "AI"],
     year: 2026,
     status: "new",
-    category: "AI / Education",
-    order: 4,
-    enabled: true,
-  },
-  {
-    id: "gridly",
-    title: "Gridly",
-    tagline: "Open-source SaaS starter",
-    description:
-      "A Next.js starter with auth, database, payments and AI chat already wired.",
-    content:
-      "Skip week one of setup and start on the first real feature. Open source under the MIT license.",
-    image: "/gridly.png",
-    imageAlt: "Gridly homepage",
-    imageTone: "light",
-    liveUrl: "https://gridly.akoder.xyz/",
-    githubUrl: "https://github.com/AdityaKodez/gridly",
-    tags: ["Next.js", "TypeScript", "Prisma", "Payments", "Open Source"],
-    year: 2025,
-    status: "shipped",
-    category: "Open source",
-    order: 5,
-    enabled: true,
-  },
-  {
-    id: "zeno",
-    title: "Zeno",
-    tagline: "Work log for builders",
-    description:
-      "A lightweight log for builders to track what they ship and keep a streak.",
-    content:
-      "Log your work, keep the streak, and see the trend. Auth, streaks, dashboards and the data model, built end to end.",
-    image: "/zeno.png",
-    imageAlt: "Zeno homepage",
-    imageTone: "dark",
-    liveUrl: "https://zeno.akoder.xyz/",
-    tags: ["Next.js", "TypeScript", "Analytics"],
-    year: 2025,
-    status: "shipped",
-    category: "SaaS",
-    order: 6,
-    enabled: true,
-  },
-  {
-    id: "root",
-    title: "Root",
-    tagline: "Timed math drills",
-    description:
-      "Timed math drills with quick feedback and nothing else on screen.",
-    content:
-      "A stripped-down practice tool for students, built to keep attention on repetition.",
-    image: "/root.png",
-    imageAlt: "Root homepage",
-    imageTone: "light",
-    liveUrl: "https://root.akoder.xyz/",
-    tags: ["Education", "Next.js"],
-    year: 2025,
-    status: "shipped",
-    category: "Education",
-    order: 7,
+    category: "Developer tools",
+    order: 3,
     enabled: true,
   },
 ];

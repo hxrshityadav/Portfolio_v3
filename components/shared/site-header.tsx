@@ -62,7 +62,7 @@ export function SiteHeader() {
                 href={item.href}
                 aria-current={active ? "location" : undefined}
                 data-active={active}
-                className={cn(styles.tab, item.id === "components" && styles.accent)}
+                className={cn(styles.tab, item.id === "blog" && styles.accent)}
               >
                 <span className={styles.label}>{item.label}</span>
                 <span aria-hidden="true" className={styles.tile}>

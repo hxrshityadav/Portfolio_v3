@@ -2,13 +2,9 @@
 
 import {
   Contrast,
-  BookmarkCheckIcon,
   FolderOpen,
-  HeartHandshake,
   Home,
-  Layers,
   Link,
-  MessageSquareQuote,
   Monitor,
   Moon,
   Sun,
@@ -26,8 +22,6 @@ import {
   type CommandPaletteItem,
   type CommandPalettePage,
 } from "@/components/ui/command-palette";
-import { getEnabledComponents } from "@/config/components";
-import { bookshelfConfig } from "@/config/books";
 import projectFavicons from "@/config/project-favicons.generated.json";
 import { projectsConfig } from "@/config/projects";
 import { bannerClientConfig, siteUrl } from "@/config/site-client";
@@ -69,8 +63,8 @@ function ProjectIcon({
 
 /**
  * The site-wide command palette, mounted once in the header. Every route is a
- * couple of keystrokes away — top-level pages, each showcase component, each
- * case study — plus theme controls and quick actions.
+ * couple of keystrokes away: top-level pages and each project case study,
+ * plus theme controls and quick actions.
  */
 export function SiteCommandPalette({
   open,
@@ -84,18 +78,6 @@ export function SiteCommandPalette({
 
   const groups = useMemo<CommandPaletteGroup[]>(() => {
     const go = (href: string) => () => router.push(href);
-
-    const componentItems: CommandPaletteItem[] = getEnabledComponents().map(
-      (component) => {
-        return {
-          id: `component-${component.id}`,
-          label: component.title,
-          icon: <PortfolioSticker name={component.icon} className="size-4" />,
-          keywords: ["component", "showcase", component.id],
-          onSelect: go(`/components/${component.id}`),
-        };
-      },
-    );
 
     const projectItems: CommandPaletteItem[] = projectsConfig.map((project) => ({
       id: `project-${project.id}`,
@@ -122,36 +104,28 @@ export function SiteCommandPalette({
             onSelect: go("/"),
           },
           {
-            id: "go-components",
-            label: "All components",
-            icon: <Layers className="size-4" />,
-            keywords: ["registry", "catalog", "showcase"],
-            onSelect: go("/components"),
+            id: "go-blog",
+            label: "Blog",
+            icon: <PortfolioSticker name="nav-blog" className="size-4" />,
+            keywords: ["writing", "posts", "articles", "medium"],
+            onSelect: go("/blog"),
           },
           {
-            id: "go-testimonials",
-            label: "All testimonials",
-            icon: <MessageSquareQuote className="size-4" />,
-            keywords: ["community", "kind words", "feedback", "quotes"],
-            onSelect: go("/testimonials"),
+            id: "go-projects",
+            label: "Projects",
+            icon: <PortfolioSticker name="folder" className="size-4" />,
+            keywords: ["work", "portfolio", "apps", "case studies"],
+            onSelect: go("/projects"),
           },
           {
-            id: "go-bookshelf",
-            label: bookshelfConfig.title,
-            icon: <BookmarkCheckIcon className="size-4" />,
-            keywords: ["books", "reading", "library", "shelf"],
-            onSelect: go(bookshelfConfig.href),
-          },
-          {
-            id: "go-sponsor",
-            label: "Sponsor",
-            icon: <HeartHandshake className="size-4" />,
-            keywords: ["orbit", "seat", "support", "back the work", "donate"],
-            onSelect: go("/sponsor"),
+            id: "go-resume",
+            label: "Resume",
+            icon: <PortfolioSticker name="nav-resume" className="size-4" />,
+            keywords: ["cv", "pdf", "download", "experience"],
+            onSelect: go("/resume"),
           },
         ],
       },
-      { label: "Components", items: componentItems },
       { label: "Projects", items: projectItems },
       {
         label: "Actions",

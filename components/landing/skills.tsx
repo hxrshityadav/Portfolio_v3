@@ -1,35 +1,60 @@
 import { skillsConfig, skillsSectionConfig } from "@/config/skills";
 import type { SkillIcon, SkillItem } from "@/config/types";
 import { cn } from "@/lib/utils";
-import AiSdk from "@/public/stacks/ai-sdk";
-import AuthIcon from "@/public/stacks/auth";
-import CursorIcon from "@/public/stacks/cursor";
+import JSIcon from "@/public/stacks/js";
 import NextjsIcon from "@/public/stacks/nextjs";
-import PrismaIcon from "@/public/stacks/prisma";
 import ReactIcon from "@/public/stacks/react";
 import ShadcnIcon from "@/public/stacks/shadcn";
 import TailwindIcon from "@/public/stacks/tailwind";
-import TrpcIcon from "@/public/stacks/trcp";
 import TSIcon from "@/public/stacks/ts";
-import JSIcon from "@/public/stacks/js";
 import type { ComponentType } from "react";
-import { BsClaude } from "react-icons/bs";
-import { SiReactquery } from "react-icons/si";
+import { FaJava } from "react-icons/fa";
+import {
+  SiDocker,
+  SiFirebase,
+  SiFramer,
+  SiGit,
+  SiLinux,
+  SiMysql,
+  SiPostgresql,
+  SiPostman,
+  SiPython,
+  SiSpringboot,
+  SiSqlite,
+  SiSupabase,
+  SiVercel,
+} from "react-icons/si";
 
-const skillIconMap: Record<SkillIcon, ComponentType<{ size: string }>> = {
-  nextjs: NextjsIcon,
-  react: ReactIcon,
-  typescript: TSIcon,
+type SkillIconComponent = ComponentType<{ size: string; color?: string }>;
+
+/** Brand colours for icons that are not already coloured artwork. */
+function brand(Icon: SkillIconComponent, color?: string): SkillIconComponent {
+  return function BrandIcon({ size }) {
+    return <Icon size={size} color={color} />;
+  };
+}
+
+const skillIconMap: Record<SkillIcon, SkillIconComponent> = {
+  java: brand(FaJava, "#E76F00"),
   javascript: JSIcon,
+  typescript: TSIcon,
+  python: brand(SiPython, "#3776AB"),
+  sql: brand(SiSqlite, "#4479A1"),
+  react: ReactIcon,
+  nextjs: NextjsIcon,
   tailwind: TailwindIcon,
   shadcn: ShadcnIcon,
-  "better-auth": AuthIcon,
-  "ai-sdk": AiSdk,
-  claude: BsClaude,
-  tanstack: SiReactquery,
-  prisma: PrismaIcon,
-  trpc: TrpcIcon,
-  cursor: CursorIcon,
+  framer: brand(SiFramer),
+  "spring-boot": brand(SiSpringboot, "#6DB33F"),
+  postgresql: brand(SiPostgresql, "#4169E1"),
+  mysql: brand(SiMysql, "#4479A1"),
+  supabase: brand(SiSupabase, "#3ECF8E"),
+  firebase: brand(SiFirebase, "#FFCA28"),
+  git: brand(SiGit, "#F05032"),
+  docker: brand(SiDocker, "#2496ED"),
+  postman: brand(SiPostman, "#FF6C37"),
+  vercel: brand(SiVercel),
+  linux: brand(SiLinux),
 };
 
 const enabledSkills = skillsConfig

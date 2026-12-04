@@ -1,23 +1,8 @@
 import Image from "next/image";
-import type { ComponentIcon } from "@/config/types";
 
-export type NavigationStickerName = "nav-home" | "nav-components" | "nav-testimonials" | "nav-sponsor";
+export type NavigationStickerName = "nav-home" | "nav-blog" | "folder" | "nav-resume";
 
-export type DiscordActivityStickerName =
-  | "activity-music"
-  | "activity-watching"
-  | "activity-playing"
-  | "activity-streaming"
-  | "activity-coding"
-  | "activity-competing"
-  | "activity-generic";
-
-type PortfolioStickerName =
-  | ComponentIcon
-  | "work-open"
-  | "work-closed"
-  | NavigationStickerName
-  | DiscordActivityStickerName;
+type PortfolioStickerName = "work-open" | "work-closed" | NavigationStickerName;
 
 export function PortfolioSticker({
   name,

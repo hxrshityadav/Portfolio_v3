@@ -10,10 +10,13 @@ export interface LogoProps extends SVGProps<SVGSVGElement> {
 const DITHER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 const PALETTE = ["deep", "ocean", "light", "cloud"] as const;
 
+/** Pixel "H" mark: two uprights joined by a crossbar. */
 function insideMark(x: number, y: number) {
-  const distance = Math.abs(x - 19);
-  return y >= 5 && y < 33 && distance <= 1.5 + (y - 5) * 0.46 &&
-    (y < 18 || distance >= (y - 18) * 0.47);
+  if (y < 6 || y >= 33) return false;
+  const leftPost = x >= 9 && x < 15;
+  const rightPost = x >= 23 && x < 29;
+  const crossbar = y >= 17 && y < 22 && x >= 9 && x < 29;
+  return leftPost || rightPost || crossbar;
 }
 
 const pixelPaths = PALETTE.map(() => "");
