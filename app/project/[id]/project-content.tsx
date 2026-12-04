@@ -52,15 +52,15 @@ export function ProjectContent({
       <article className="mx-auto flex w-full max-w-[30.5rem] flex-col">
       <m.div variants={itemVariants} className="mb-8">
         <Link
-          href="/#projects"
+          href="/projects"
           className="group inline-flex min-h-11 items-center gap-1.5 rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
         >
           <PortfolioSticker
-            name="work-closed"
+            name="folder"
             className="size-7 motion-safe:transition-transform motion-safe:group-focus-visible:-rotate-6 motion-safe:pointer-fine:group-hover:-rotate-6"
           />
           <span className={cn(handwriting.className, "text-xl leading-none")}>
-            {projectsSectionConfig.title}
+            Projects
           </span>
         </Link>
       </m.div>

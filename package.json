@@ -1,15 +1,17 @@
 {
-  "name": "portfolio",
-  "version": "0.2.0",
+  "name": "harshit-yadav-portfolio",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "prebuild": "node scripts/build-registry.mjs",
     "projects:icons": "node --experimental-strip-types scripts/sync-project-icons.mjs",
-    "registry:build": "node scripts/build-registry.mjs"
+    "typecheck": "tsc --noEmit",
+    "knip": "npx -y knip@5",
+    "icons:favicons": "python scripts/make-favicons.py",
+    "icons:nav": "python scripts/make-nav-stickers.py"
   },
   "dependencies": {
     "@vercel/analytics": "^1.6.1",

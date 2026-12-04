@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import type { ComponentType, SVGProps } from "react";
 
 export type SectionId =
   | "projects"

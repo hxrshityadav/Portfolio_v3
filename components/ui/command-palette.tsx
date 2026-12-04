@@ -291,13 +291,20 @@ export function CommandPalette({
   }, [hotkey, toggleOpen]);
 
   /* -- reset the stack + refresh recents on every open --------------------- */
+  // Adjusted during render rather than in an effect, so the palette never
+  // paints a frame with the previous session's page or query.
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setStack([]);
+      setQuery("");
+      if (recents) setRecentIds(readRecents(storageKey, maxRecents));
+    }
+  }
   useEffect(() => {
-    if (!open) return;
-    dirRef.current = 1;
-    setStack([]);
-    setQuery("");
-    if (recents) setRecentIds(readRecents(storageKey, maxRecents));
-  }, [open, recents, storageKey, maxRecents]);
+    if (open) dirRef.current = 1;
+  }, [open]);
 
   /* -- keep focus in the input across page changes ------------------------- */
   useEffect(() => {

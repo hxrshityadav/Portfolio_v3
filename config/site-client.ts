@@ -17,6 +17,13 @@ export const personalClientConfig: PersonalInfo = {
   githubUsername: "hxrshityadav",
 };
 
+/** From the resume. Used in structured data for search engines. */
+export const educationClientConfig = {
+  school: "Galgotias College of Engineering & Technology",
+  degree: "Bachelor of Technology, Computer Science & Engineering",
+  years: "2022 – 2026",
+};
+
 export const bannerClientConfig: PortfolioConfig["banner"] = {
   openSourceUrl: "https://github.com/hxrshityadav/Portfolio_V2",
   openSourceTooltip: "This site is open source!",

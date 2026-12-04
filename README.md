@@ -1,61 +1,116 @@
-# hey, i'm aditya
+# Harshit Yadav — Portfolio
 
-this is my portfolio and a record of how i think about shipping products.
+My personal site: projects, writing and resume.
 
-i help early-stage founders launch scoped saas mvps. my sweet spot is auth, billing, dashboards, admin tools, and the first core workflow that needs to get into users' hands quickly.
+**Live:** [harshityadav.dev](https://harshityadav.dev)
 
-the site is open source because i want the work to be inspectable, reusable, and easy to learn from.
+Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4 and Motion. Deployed on Vercel.
 
-## the stack
+The design is adapted from [Aditya Ojha's open-source portfolio](https://github.com/AdityaKodez/adityaojha) (MIT). The original copyright notice is kept in [LICENSE](LICENSE).
 
-built with the tools i use for actual product work
+---
 
-- **next.js 16** (app router)
-- **tailwind css v4** + **shadcn ui**
-- **typescript**
-- **motion** for animations
+## Pages
 
-## run it locally
+| Route | What it shows |
+| --- | --- |
+| `/` | Intro, Work, Socials, Stack, About, GitHub activity (needs `GITHUB_TOKEN`) |
+| `/projects` | Every project with screenshot, stack and links |
+| `/project/[id]` | Case study for one project |
+| `/blog` | Posts written for this site plus posts from my Medium feed |
+| `/blog/[slug]` | A post, with syntax-highlighted code |
+| `/resume` | Resume preview with download and open-in-new-tab |
 
-clone the repo and install dependencies
+Also: command palette (`Ctrl/⌘ K`), light and dark themes (`D`), per-page Open Graph images, sitemap, robots, JSON-LD, `llms.txt` and `llms-full.txt`.
+
+---
+
+## Run locally
+
+Requires Node.js 20.9 or later.
 
 ```bash
-git clone https://github.com/AdityaKodez/adityaojha.git
-cd adityaojha
+git clone https://github.com/hxrshityadav/Portfolio_V2.git
+cd Portfolio_V2
 npm install
 npm run dev
 ```
 
-go to [http://localhost:3000](http://localhost:3000) and check it out.
+Open [http://localhost:3000](http://localhost:3000).
 
-## the component registry
+### Environment variables
 
-every component under `/components` is published as a [shadcn](https://ui.shadcn.com) registry, so you can install it into your own project instead of copying files.
+None are required. Copy `.env.example` to `.env.local` to turn on:
 
-```bash
-npx shadcn@latest add @akoder/dotted-world-map
+| Variable | Turns on |
+| --- | --- |
+| `GITHUB_TOKEN` | The GitHub section on the home page |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Google Search Console verification tag |
+
+### Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Dev server |
+| `npm run build` / `npm run start` | Production build and server |
+| `npm run lint` / `npm run typecheck` | ESLint / TypeScript |
+| `npm run knip` | Find unused files, exports and dependencies |
+| `npm run projects:icons` | Fetch each project's favicon for the command palette |
+| `npm run icons:favicons` | Regenerate the pixel "H" favicons (Python + Pillow) |
+| `npm run icons:nav` | Regenerate the Blog and Resume nav stickers (Python) |
+
+---
+
+## Updating content
+
+Almost everything lives in `config/`. Components read from there, so a change in one file shows up everywhere (home page, `/projects`, command palette, sitemap, `llms.txt`).
+
+| To change | Edit |
+| --- | --- |
+| Name, photo, location, GitHub username | `config/site-client.ts` |
+| Hero headline and description | `config/hero.ts` |
+| About section, page title, description, SEO keywords | `config/site.ts` |
+| Social links | `config/socials.ts` |
+| Stack | `config/skills.ts` |
+| Projects and case studies | `config/projects.ts` |
+| Resume | `config/resume.ts` |
+| Navigation | `config/navigation.ts` |
+
+### Add a project
+
+Add an entry to `config/projects.ts` and put its screenshot in `public/projects/`. The `content` field is Markdown and becomes the case study at `/project/<id>`. Then run `npm run projects:icons` to fetch its favicon.
+
+### Publish a blog post
+
+Create `content/blog/<slug>.mdx`:
+
+```md
+---
+title: "Post title"
+description: "One sentence shown in lists and link previews"
+date: "2026-12-04"
+tags: ["java", "career"]
+image: "/blog/cover.png"   # optional, file in public/blog/
+isPublished: true
+---
+
+Write the post in Markdown. Fenced code blocks are syntax-highlighted.
 ```
 
-the `@akoder` namespace is published in the official shadcn directory, so the cli resolves it with no setup. replace `dotted-world-map` with any item from `registry.json`.
+It appears at `/blog/<slug>` with its own preview image. Medium posts show up automatically. A Medium post with the same title as a local post is listed once.
 
-`registry.json` at the repo root is the source of truth. after editing a component or adding a new one, rebuild the served json files
+### Update the resume
 
-```bash
-npm run registry:build
-```
+Either replace the file in Google Drive (same file ID, shared as "Anyone with the link"), or put the PDF at `public/resume.pdf`. When that file exists the site serves it directly instead of the Drive file.
 
-this writes `public/r/registry.json` (the index) and one file per item. commit the output — it is served statically.
+---
 
-## contact
+## Deploy
 
-if you have a product idea, a clear user, and a realistic deadline, reach out.
-dm me on [twitter](https://x.com/AdiKodez) or [email me](mailto:adityakodez@gmail.com).
+Push to the branch Vercel deploys from. Vercel detects Next.js; no build settings are needed. Add `GITHUB_TOKEN` under Project → Settings → Environment Variables to show the GitHub section.
 
-if you found this useful maybe [buy me a coffee](https://buymeacoffee.com/adiKodez)
+---
 
-cheers
-aditya
+## License
 
-## license
-
-this project is licensed under the [MIT License](./LICENSE).
+MIT. See [LICENSE](LICENSE).

@@ -22,7 +22,7 @@ export const aboutItems: AboutItem[] = [
     id: "build",
     lead: "I'm Harshit, a Computer Science graduate",
     illustration: "browser",
-    body: "(class of 2026) who builds full-stack apps with Java, Spring Boot, React and Next.js.",
+    body: "from Galgotias College of Engineering & Technology (B.Tech, class of 2026). I build full-stack apps with Java, Spring Boot, React and Next.js.",
   },
   {
     id: "share",

@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { SiteSticker } from "@/components/shared/site-sticker";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { VerseText } from "@/components/verse-text";
@@ -21,6 +23,17 @@ const locationTimeFormatter = new Intl.DateTimeFormat("en-GB", {
 
 export function Hero() {
   const { vibrate } = useHaptic();
+
+  // react-haptic appends a hidden switch input to <body> to trigger iOS
+  // haptics. It is not a real control, so keep it out of the accessibility
+  // tree and the tab order.
+  useEffect(() => {
+    document.querySelectorAll<HTMLInputElement>("body > label > input[switch]").forEach((input) => {
+      input.tabIndex = -1;
+      input.setAttribute("aria-hidden", "true");
+      input.parentElement?.setAttribute("aria-hidden", "true");
+    });
+  }, []);
   const vibrateAudio = useRef<HTMLAudioElement>(null);
   const lastWaveTrackRef = useRef<number>(0);
   const [isLocationTooltipOpen, setIsLocationTooltipOpen] = useState(false);
@@ -85,6 +98,15 @@ export function Hero() {
         <div className="w-full min-w-0 space-y-2">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1 max-sm:justify-between">
             <div className="flex min-w-0 items-center gap-1 text-xl  font-mono font-semibold tracking-wide sm:text-2xl">
+            <Image
+              src={personalClientConfig.avatar.src}
+              alt={personalClientConfig.avatar.alt}
+              width={40}
+              height={40}
+              sizes="40px"
+              priority
+              className="mr-2 size-9 shrink-0 -rotate-3 rounded-md border-2 border-background object-cover shadow-[0_1px_3px_rgb(0_0_0/0.25)] ring-1 ring-border transition-transform duration-200 motion-safe:hover:rotate-0 sm:size-10"
+            />
             <VerseText
               text={heroConfig.greeting}
               className="font-serif"

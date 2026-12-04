@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/components/shared/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { heroConfig } from "@/config/hero";
 import { siteConfig } from "@/config/site";
+import { educationClientConfig } from "@/config/site-client";
 import { skillsConfig } from "@/config/skills";
 import { socialsConfig } from "@/config/socials";
 import { cn } from "@/lib/utils";
@@ -118,6 +119,10 @@ const jsonLd = {
       jobTitle: "Software Developer",
       description: heroConfig.description,
       knowsAbout: skillsConfig.map((skill) => skill.name),
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: educationClientConfig.school,
+      },
       homeLocation: {
         "@type": "Place",
         name: siteConfig.personal.location.label,
