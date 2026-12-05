@@ -30,9 +30,14 @@
     --entrance-delay: 300ms;
   }
 
+  .socials {
+    --entrance-delay: 380ms;
+  }
+
   .location,
   .headline,
-  .description {
+  .description,
+  .socials {
     animation:
       text-entrance 460ms var(--motion-ease-standard) var(--entrance-delay) backwards,
       fade-in 240ms var(--motion-ease-standard) var(--entrance-delay) backwards;

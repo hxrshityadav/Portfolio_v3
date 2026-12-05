@@ -1,12 +1,14 @@
 import { skillsConfig, skillsSectionConfig } from "@/config/skills";
 import type { SkillIcon, SkillItem } from "@/config/types";
-import { cn } from "@/lib/utils";
+import { SectionHeading } from "@/components/shared/section-heading";
+import { Layers } from "@/components/shared/site-icons";
 import JSIcon from "@/public/stacks/js";
 import NextjsIcon from "@/public/stacks/nextjs";
 import ReactIcon from "@/public/stacks/react";
 import ShadcnIcon from "@/public/stacks/shadcn";
 import TailwindIcon from "@/public/stacks/tailwind";
 import TSIcon from "@/public/stacks/ts";
+import { Database } from "lucide-react";
 import type { ComponentType } from "react";
 import { FaJava } from "react-icons/fa";
 import {
@@ -20,7 +22,6 @@ import {
   SiPostman,
   SiPython,
   SiSpringboot,
-  SiSqlite,
   SiSupabase,
   SiVercel,
 } from "react-icons/si";
@@ -39,7 +40,9 @@ const skillIconMap: Record<SkillIcon, SkillIconComponent> = {
   javascript: JSIcon,
   typescript: TSIcon,
   python: brand(SiPython, "#3776AB"),
-  sql: brand(SiSqlite, "#4479A1"),
+  sql: function SqlIcon({ size }) {
+    return <Database size={Number(size)} strokeWidth={1.75} aria-hidden="true" />;
+  },
   react: ReactIcon,
   nextjs: NextjsIcon,
   tailwind: TailwindIcon,
@@ -86,10 +89,10 @@ export function Skills() {
   const categories = skillsSectionConfig.categories;
 
   return (
-    <section className="cv-auto border-t border-dashed pt-6">
-      <h2 className="no-js-visible section-heading">
+    <section className="cv-auto">
+      <SectionHeading icon={Layers} className="no-js-visible">
         {skillsSectionConfig.title}
-      </h2>
+      </SectionHeading>
       {categories.map((category, groupIndex) => {
         const categorySkills = skills.filter(
           (skill) => skill.category === category.id,
@@ -100,10 +103,7 @@ export function Skills() {
         return (
           <div
             key={category.id}
-            className={cn(
-              "flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-6 px-6 py-3.5 border-b",
-              groupIndex === 3 ? "border-none" : "",
-            )}
+            className="flex flex-col gap-2.5 border-b px-6 py-3.5 last:border-b-0 last:pb-0 sm:flex-row sm:items-center sm:gap-6"
           >
             <span className="shrink-0 w-36 font-mono text-xs tracking-wider text-muted-foreground">
               {`0${groupIndex + 1}`.padStart(2, "0") + " " + category.label}

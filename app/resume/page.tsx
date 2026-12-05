@@ -1,10 +1,9 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
 import type { Metadata } from "next";
 import { Footer } from "@/components/landing/footer";
 import { ArrowDoodle } from "@/components/shared/doodles";
 import { JsonLd, PageIntro, breadcrumb } from "@/components/shared/page-intro";
 import { resumeConfig } from "@/config/resume";
+import { getResumeSources } from "@/lib/resume";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -31,24 +30,6 @@ export const metadata: Metadata = {
   },
 };
 
-function resumeSources() {
-  const hasLocalPdf = existsSync(
-    path.join(/*turbopackIgnore: true*/ process.cwd(), "public", resumeConfig.localPdfPath),
-  );
-  if (hasLocalPdf) {
-    return {
-      embed: `${resumeConfig.localPdfPath}#view=FitH`,
-      open: resumeConfig.localPdfPath,
-      download: resumeConfig.localPdfPath,
-    };
-  }
-  const id = resumeConfig.googleDriveFileId;
-  return {
-    embed: `https://drive.google.com/file/d/${id}/preview`,
-    open: `https://drive.google.com/file/d/${id}/view`,
-    download: `https://drive.google.com/uc?export=download&id=${id}`,
-  };
-}
 
 const pill =
   "group inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
@@ -72,7 +53,7 @@ function DownloadIcon({ className }: { className?: string }) {
 }
 
 export default function ResumePage() {
-  const sources = resumeSources();
+  const sources = getResumeSources();
 
   return (
     <>

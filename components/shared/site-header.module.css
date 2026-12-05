@@ -12,8 +12,7 @@
 }
 
 .tab,
-.utility,
-.githubLink {
+.utility {
   --surface-fill: var(--secondary);
   --surface-top: color-mix(in oklch, var(--surface-fill) 62%, var(--background));
   --surface-bottom: color-mix(in oklch, var(--surface-fill) 94%, var(--foreground));
@@ -26,8 +25,7 @@
 }
 
 :global(.dark) .tab,
-:global(.dark) .utility,
-:global(.dark) .githubLink {
+:global(.dark) .utility {
   --surface-top: color-mix(in oklch, var(--surface-fill) 92%, var(--foreground));
   --surface-bottom: color-mix(in oklch, var(--surface-fill) 86%, var(--background));
   --surface-highlight: color-mix(in oklch, var(--foreground) 14%, transparent);
@@ -50,15 +48,13 @@
 }
 
 .tab:focus-visible,
-.utility:focus-visible,
-.githubLink:focus-visible {
+.utility:focus-visible {
   outline: 2px solid var(--ring);
 }
 
 .label,
 .tile,
-.utilityFace,
-.githubFace {
+.utilityFace {
   display: inline-flex;
   height: 28.8px;
   align-items: center;
@@ -178,27 +174,9 @@
   border-radius: var(--radius-lg);
 }
 
-.githubLink {
-  display: inline-flex;
-  height: 44px;
-  flex-shrink: 0;
-  align-items: center;
-  border-radius: var(--radius-xl);
-  color: var(--muted-foreground);
-  outline-offset: 2px;
-}
-
-.githubFace {
-  min-width: 39.6px;
-  gap: 5.4px;
-  border-radius: var(--radius-3xl);
-  padding-inline: 10.8px;
-}
-
 @media (hover: hover) and (pointer: fine) {
   .tab:hover,
-  .utility:hover,
-  .githubLink:hover {
+  .utility:hover {
     --surface-fill: color-mix(in oklch, var(--secondary) 92%, var(--foreground));
     --surface-ring: color-mix(in oklch, var(--foreground) 18%, transparent);
     --surface-shadow-sm: color-mix(in oklch, var(--foreground) 14%, transparent);
@@ -206,8 +184,7 @@
   }
 
   :global(.dark) .tab:hover,
-  :global(.dark) .utility:hover,
-  :global(.dark) .githubLink:hover {
+  :global(.dark) .utility:hover {
     --surface-fill: color-mix(in oklch, var(--secondary) 86%, var(--foreground));
     --surface-highlight: color-mix(in oklch, var(--foreground) 20%, transparent);
     --surface-ring: color-mix(in oklch, var(--foreground) 20%, transparent);
@@ -236,8 +213,7 @@
     --surface-fill: var(--primary);
   }
 
-  .utility:hover,
-  .githubLink:hover {
+  .utility:hover {
     color: var(--foreground);
   }
 }
@@ -245,8 +221,7 @@
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .tab:hover .label,
   .tab:hover .tile,
-  .utility:hover .utilityFace,
-  .githubLink:hover .githubFace {
+  .utility:hover .utilityFace {
     transform: translateY(-0.5px);
   }
 
@@ -257,8 +232,7 @@
 
   .tab:active .label,
   .tab:active .tile,
-  .utility:active .utilityFace,
-  .githubLink:active .githubFace {
+  .utility:active .utilityFace {
     transform: translateY(1px);
     box-shadow:
       inset 0 1px 1.5px var(--surface-lip),
@@ -315,7 +289,6 @@
   .label,
   .tile,
   .utilityFace,
-  .githubFace,
   .tile > svg,
   .tile > img {
     transition: none;

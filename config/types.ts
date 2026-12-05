@@ -2,10 +2,12 @@ import type { MetadataRoute } from "next";
 
 export type SectionId =
   | "projects"
-  | "socials"
+  | "blog"
   | "skills"
   | "about"
-  | "github";
+  | "setup"
+  | "github"
+  | "bookshelf";
 
 export interface SectionNoteConfig {
   text: string;
@@ -86,7 +88,6 @@ export interface AboutConfig {
 export interface FooterConfig {
   quote: string;
   attribution: string;
-  credit: string;
   artwork: {
     src: string;
     width: number;
@@ -141,6 +142,28 @@ export type SkillIcon =
   | "vercel"
   | "linux";
 
+/** What a social button's preview card shows. Live data, when a platform
+ *  offers it, replaces these fields at build or revalidation time. */
+export interface SocialPreview {
+  kind?: "profile" | "resume" | "email";
+  name: string;
+  /** Set by lib/social-profiles.ts (proxied live avatar or public/socials/<id>.*).
+   *  Leave unset in config: each platform shows its own picture or an icon. */
+  avatar?: string;
+  bio?: string;
+  location?: string;
+  /** Only real, sourced numbers. Leave empty rather than guess. */
+  stats?: { label: string; value: string }[];
+  /** One extra line, e.g. the latest post. */
+  note?: { label: string; value: string };
+  /** "live" when a platform source answered at the last refresh, else "config". */
+  source?: "live" | "config";
+  /** When this record was built (ISO). */
+  updatedAt?: string;
+  /** Extra links shown at the bottom of the card (e.g. resume download). */
+  actions?: { label: string; href: string; download?: boolean; external?: boolean }[];
+}
+
 export interface SocialLink {
   id: string;
   platform: string;
@@ -149,10 +172,9 @@ export interface SocialLink {
   icon: SocialIcon;
   order: number;
   enabled?: boolean;
-  action?: "copy" | "external" | "mailto";
-  copyValue?: string;
-  shortcutKey?: string;
-  tooltipDefault?: string;
+  /** external: new tab. mailto: email. internal: a page on this site. */
+  action?: "external" | "mailto" | "internal";
+  preview?: SocialPreview;
 }
 
 export type SocialIcon =
@@ -163,9 +185,20 @@ export type SocialIcon =
   | "instagram"
   | "youtube"
   | "medium"
-  | "substack";
+  | "substack"
+  | "resume";
 
 export type ProjectStatus = "building" | "new" | "shipped";
+
+type DitherColor = readonly [red: number, green: number, blue: number];
+
+export type FluidDitherPalette = readonly [
+  base: DitherColor,
+  shadow: DitherColor,
+  midtone: DitherColor,
+  highlight: DitherColor,
+  accent: DitherColor,
+];
 
 export interface Project {
   id: string;
@@ -177,6 +210,14 @@ export interface Project {
   image: string;
   imageAlt: string;
   imageTone: "light" | "dark";
+  card?: {
+    title?: string;
+    lightImage?: string;
+    hoverWavePalette?: FluidDitherPalette;
+    /** Show Live on the homepage when an in-progress project has a public demo. */
+    showLiveBadge?: boolean;
+    stack: SkillIcon[];
+  };
   faviconTone?: "light" | "dark";
   liveUrl?: string;
   githubUrl?: string;
@@ -187,6 +228,19 @@ export interface Project {
   category: string;
 
   tags: string[];
+  order: number;
+  enabled?: boolean;
+}
+
+export interface Book {
+  id: string;
+  title: string;
+  author: string;
+  cover: { src: string; width: number; height: number; alt: string };
+  /** Book's page (publisher or store) and the source of the cover artwork. */
+  sourceUrl: string;
+  coverSourceUrl: string;
+  spine: { src: string; height: number; width: number; sourceUrl?: string };
   order: number;
   enabled?: boolean;
 }
@@ -206,7 +260,6 @@ export interface PortfolioConfig {
   sectionFlags: Record<SectionId, boolean>;
   banner: {
     openSourceUrl: string;
-    openSourceTooltip: string;
     themeToggleLabel: string;
     themeShortcut: string;
     themeTooltip: string;

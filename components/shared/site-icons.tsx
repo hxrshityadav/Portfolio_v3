@@ -39,9 +39,11 @@ export const X = createSiteIcon("x", "site-icons");
 
 
 // Components showcase, command palette, and error boundary icons
+export const CodeXml = createSiteIcon("code-xml", "extra-icons");
 export const Contrast = createSiteIcon("contrast", "extra-icons");
 export const FolderOpen = createSiteIcon("folder-open", "extra-icons");
 export const Home = createSiteIcon("house", "extra-icons");
+export const Layers = createSiteIcon("layers", "extra-icons");
 export const Link = createSiteIcon("link", "extra-icons");
 export const Monitor = createSiteIcon("monitor", "extra-icons");
 export const RotateCcw = createSiteIcon("rotate-ccw", "extra-icons");

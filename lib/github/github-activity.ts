@@ -10,6 +10,7 @@ export function buildActivityCalendar(data: Contribution[], minWeeks = 0) {
   if (data.length === 0) return null;
 
   const byDate = new Map<string, Contribution>();
+  let totalContributions = 0;
   for (const contribution of data) {
     const { date, count } = contribution;
     const timestamp = Date.parse(`${date}T00:00:00Z`);
@@ -24,6 +25,7 @@ export function buildActivityCalendar(data: Contribution[], minWeeks = 0) {
       throw new Error(`Invalid GitHub contribution for ${date}`);
     }
     byDate.set(date, contribution);
+    totalContributions += count;
   }
 
   const dates = [...byDate.keys()].sort();
@@ -62,7 +64,7 @@ export function buildActivityCalendar(data: Contribution[], minWeeks = 0) {
     }
   }
 
-  return { start, end, firstIndex, lastIndex, weekCount, days, months };
+  return { start, end, firstIndex, lastIndex, weekCount, days, months, totalContributions };
 }
 
 export type ActivityCalendar = NonNullable<

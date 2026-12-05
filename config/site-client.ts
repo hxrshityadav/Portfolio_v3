@@ -25,8 +25,7 @@ export const educationClientConfig = {
 };
 
 export const bannerClientConfig: PortfolioConfig["banner"] = {
-  openSourceUrl: "https://github.com/hxrshityadav/Portfolio_V2",
-  openSourceTooltip: "This site is open source!",
+  openSourceUrl: "https://github.com/hxrshityadav/Portfolio_v3",
   themeToggleLabel: "Toggle theme",
   themeShortcut: "D",
   themeTooltip: "Toggle theme",
@@ -36,7 +35,6 @@ export const bannerClientConfig: PortfolioConfig["banner"] = {
 export const footerClientConfig: FooterConfig = {
   quote: "The soul becomes dyed with the color of its thoughts.",
   attribution: "Marcus Aurelius",
-  credit: "Built by Harshit Yadav.",
   artwork: {
     src: "/images/footer-garden-strip.webp",
     width: 1264,

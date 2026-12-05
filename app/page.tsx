@@ -3,67 +3,66 @@ import { About } from "@/components/landing/about";
 import { Footer } from "@/components/landing/footer";
 import { GitHubSection } from "@/components/landing/github-section";
 import { Hero } from "@/components/landing/hero";
+import { HomeBlog } from "@/components/landing/home-blog";
+import { HomeProjectExplorer, type HomeProjectItem } from "@/components/landing/home-project-explorer";
 import { ProfileBanner } from "@/components/landing/profile-banner";
 import { GitSkeleton } from "@/components/skeletons/github-skeleton";
+import { Bookshelf } from "@/components/landing/bookshelf";
+import { Setup } from "@/components/landing/setup";
+import { getEnabledBooks } from "@/config/books";
 import { Skills } from "@/components/landing/skills";
 import { PixelDissolve } from "@/components/ui/pixel-dissolve";
 import { SideNote } from "@/components/shared/side-note";
 import { projectsConfig, projectsSectionConfig } from "@/config/projects";
 import { sectionNotes } from "@/config/section-notes";
 import { siteConfig } from "@/config/site";
+import { getAllPosts } from "@/lib/blog";
+import { getSocialPreviews } from "@/lib/social-profiles";
 import type { SectionId } from "@/config/types";
 import type { ReactElement } from "react";
 import { Suspense } from "react";
-import type { ProjectExplorerItem } from "@/components/project-explorer";
-
-const HomeProjectExplorer = dynamic(() =>
-  import("@/components/landing/home-project-explorer").then(
-    (mod) => mod.HomeProjectExplorer,
-  ),
-);
-const Social = dynamic(() => import("@/components/landing/social"));
 const HomeSectionRail = dynamic(() =>
   import("@/components/landing/home-section-rail").then(
     (mod) => mod.HomeSectionRail,
   ),
 );
 
-/* The explorer never reads case-study content, tags, or status, so those
-   fields stay on the server instead of crossing the client boundary. */
-const explorerProjects: ProjectExplorerItem[] = projectsConfig.map(
-  (project) => ({
+const homeProjects: HomeProjectItem[] = projectsConfig
+  .filter((project) => project.enabled !== false)
+  .sort((a, b) => a.order - b.order)
+  .map((project) => ({
     id: project.id,
     title: project.title,
-    subtitle: project.tagline,
-    year: project.year,
     description: project.description,
-    category: project.category,
+    status: project.status,
     liveUrl: project.liveUrl,
-    githubUrl: project.githubUrl,
     image: project.image,
     imageAlt: project.imageAlt,
-    enabled: project.enabled,
-    order: project.order,
-  }),
-);
+    card: project.card,
+  }));
 
-const staticSections: Partial<
-  Record<Exclude<SectionId, "github">, () => ReactElement>
-> = {
-  socials: () => <Social />,
-  skills: () => <Skills />,
-  about: () => <About />,
-  projects: () => (
-    <HomeProjectExplorer
-      projects={explorerProjects}
-      title={projectsSectionConfig.title}
-    />
-  ),
-};
-
-export default function Home() {
-  const showGithub =
-    siteConfig.sectionFlags.github && Boolean(process.env.GITHUB_TOKEN);
+export default async function Home() {
+  const [socialPreviews, posts] = await Promise.all([
+    getSocialPreviews(),
+    siteConfig.sectionFlags.blog ? getAllPosts() : [],
+  ]);
+  const staticSections: Partial<
+    Record<Exclude<SectionId, "github">, () => ReactElement>
+  > = {
+    skills: () => <Skills />,
+    setup: () => <Setup />,
+    bookshelf: () => <Bookshelf books={getEnabledBooks()} />,
+    about: () => <About />,
+    blog: () => <HomeBlog posts={posts} />,
+    projects: () => (
+      <HomeProjectExplorer
+        projects={homeProjects}
+        title={projectsSectionConfig.title}
+        upcomingTitle={projectsSectionConfig.upcomingTitle}
+      />
+    ),
+  };
+  const showGithub = siteConfig.sectionFlags.github;
   const visibleSections = siteConfig.sectionOrder.filter(
     (id) => siteConfig.sectionFlags[id] && (id !== "github" || showGithub),
   );
@@ -72,11 +71,11 @@ export default function Home() {
     <>
       <main
         id="main-content"
-        className="relative flex min-h-dvh flex-col gap-y-4 overflow-x-clip border-x bg-background pt-0 xl:overflow-x-visible"
+        className="relative flex min-h-dvh flex-col gap-y-6 overflow-x-clip border-x bg-background xl:overflow-x-visible"
       >
         <div id="hero" className="bg-background scroll-mt-20">
           <ProfileBanner />
-          <Hero />
+          <Hero socialPreviews={socialPreviews} />
         </div>
         {siteConfig.sectionOrder.map((sectionId) => {
           if (
@@ -114,7 +113,7 @@ export default function Home() {
           );
         })}
       </main>
-      <Footer />
+      <Footer compact />
       <HomeSectionRail
         items={[
           { id: "hero", label: "Top" },

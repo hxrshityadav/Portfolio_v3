@@ -2,10 +2,13 @@
   "$schema": "https://unpkg.com/knip@5/schema.json",
   "entry": [
     "app/**/{page,layout,route,sitemap,robots,manifest,not-found,error,global-error,loading,template,opengraph-image,icon}.{ts,tsx}",
-    "proxy.ts",
-    "next.config.ts",
     "scripts/*.{mjs,ts}"
   ],
-  "project": ["**/*.{ts,tsx,mjs,css}!"],
-  "ignoreDependencies": ["tailwindcss", "tw-animate-css", "@tailwindcss/typography", "shadcn"]
+  "project": [
+    "**/*.{ts,tsx,mjs,css}!"
+  ],
+  "ignoreDependencies": [
+    "server-only",
+    "postcss"
+  ]
 }

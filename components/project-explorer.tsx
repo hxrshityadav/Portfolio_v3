@@ -1,5 +1,7 @@
 "use client";
 
+import { SectionHeading } from "@/components/shared/section-heading";
+import type { SiteIconProps } from "@/components/shared/site-icons";
 import { cn } from "@/lib/utils";
 import {
   ArrowUpRight,
@@ -316,6 +318,8 @@ function WorkRow({
 }
 
 export type ProjectExplorerProps = {
+  /** Icon shown beside the section title. */
+  titleIcon?: ComponentType<SiteIconProps>;
   /** The list of projects to display. If omitted, sample projects will be shown. */
   projects?: ProjectExplorerItem[];
   /** Section heading text. Default: "Featured Projects". */
@@ -352,6 +356,7 @@ export function ProjectExplorer({
   onYearToggle,
   linkIcon,
   yearIcon: YearIcon = PaperFolderIcon,
+  titleIcon,
   className,
 }: ProjectExplorerProps) {
   const [activeProject, setActiveProject] = useState<ProjectExplorerItem | null>(null);
@@ -598,9 +603,13 @@ export function ProjectExplorer({
       className={cn(showHeading && "border-t border-dashed", "pt-6", className)}
     >
       {showHeading ? (
-        <h2 className="no-js-visible section-heading mb-3">
-          {title}
-        </h2>
+        titleIcon ? (
+          <SectionHeading icon={titleIcon} className="no-js-visible mb-3">
+            {title}
+          </SectionHeading>
+        ) : (
+          <h2 className="no-js-visible section-heading mb-3">{title}</h2>
+        )
       ) : null}
 
       <div

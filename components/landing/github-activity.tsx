@@ -35,7 +35,7 @@ const monthFormat = new Intl.DateTimeFormat("en-GB", {
   month: "short",
   timeZone: "UTC",
 });
-const starFormat = new Intl.NumberFormat("en-US");
+const numberFormat = new Intl.NumberFormat("en-US");
 
 type Phase = "idle" | "armed" | "shown";
 
@@ -75,7 +75,7 @@ function buildDayLabel(day: ActivityCalendar["days"][number]) {
     const ariaLabel = repositories
       .map(
         (repo) =>
-          `${repo.name}, ${starFormat.format(repo.stars)} ${repo.stars === 1 ? copy.star : copy.stars}`,
+          `${repo.name}, ${numberFormat.format(repo.stars)} ${repo.stars === 1 ? copy.star : copy.stars}`,
       )
       .join("; ");
     return { activity: null, ariaLabel, repositories };
@@ -580,7 +580,7 @@ export function GitHubActivity({ calendar }: { calendar: ActivityCalendar }) {
                   <span>{repo.name}</span>
                   <span className="inline-flex items-center gap-0.5 tabular-nums opacity-80">
                     <Star className="size-3 shrink-0" />
-                    {starFormat.format(repo.stars)}
+                    {numberFormat.format(repo.stars)}
                   </span>
                 </p>
               ))}
@@ -606,31 +606,38 @@ export function GitHubActivity({ calendar }: { calendar: ActivityCalendar }) {
         </div>
       )}
 
-      <div
-        className="mt-2 flex items-center justify-center gap-1.5 font-mono text-[10px] text-muted-foreground"
-        aria-label={copy.legend}
-      >
-        <span>{copy.less}</span>
-        {[0, 1, 2, 3, 4].map((level) => (
-          <span
-            key={level}
-            aria-hidden="true"
-            className="size-1.5 rounded-full"
-            style={{ backgroundColor: activityColor(level) }}
-          />
-        ))}
-        <span>{copy.more}</span>
-        {stickerByIndex.size > 0 && (
-          <span className="ml-2 flex items-center gap-1">
-            <SiteSticker
-              name={githubRepoStickers[0]}
-              size={12}
-              loading="lazy"
-              className="block shrink-0"
+      <div className="mt-2 flex items-center justify-between gap-2 px-0.5 font-mono text-muted-foreground">
+        <p className="min-w-0 text-[11px] tabular-nums text-pretty sm:text-xs">
+          {numberFormat.format(calendar.totalContributions)} GitHub{" "}
+          {calendar.totalContributions === 1 ? "activity" : "activities"} in the last year
+        </p>
+        <div
+          role="group"
+          aria-label={copy.legend}
+          className="flex shrink-0 items-center gap-1 text-[10px] whitespace-nowrap sm:gap-1.5"
+        >
+          <span>{copy.less}</span>
+          {[0, 1, 2, 3, 4].map((level) => (
+            <span
+              key={level}
+              aria-hidden="true"
+              className="size-1.5 rounded-full"
+              style={{ backgroundColor: activityColor(level) }}
             />
-            {copy.newRepository}
-          </span>
-        )}
+          ))}
+          <span>{copy.more}</span>
+          {stickerByIndex.size > 0 && (
+            <span className="ml-1 flex items-center gap-1 sm:ml-2">
+              <SiteSticker
+                name={githubRepoStickers[0]}
+                size={12}
+                loading="lazy"
+                className="block shrink-0"
+              />
+              {copy.newRepository}
+            </span>
+          )}
+        </div>
       </div>
     </div>
   );

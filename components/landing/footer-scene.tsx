@@ -11,6 +11,7 @@ import {
 import dynamic from "next/dynamic";
 import { SiteSticker } from "@/components/shared/site-sticker";
 import { footerClientConfig as footerConfig } from "@/config/site-client";
+import { xProfile } from "@/config/socials";
 import styles from "./footer-scene.module.css";
 
 const FooterEarth = dynamic(
@@ -19,7 +20,7 @@ const FooterEarth = dynamic(
   { ssr: false },
 );
 
-export function FooterScene({ children }: { children?: ReactNode }) {
+export function FooterScene({ children, compact }: { children?: ReactNode; compact?: boolean }) {
   const stackRef = useRef<HTMLDivElement>(null);
   const earthStageRef = useRef<HTMLDivElement>(null);
   const earthParallaxRef = useRef<HTMLDivElement>(null);
@@ -105,7 +106,7 @@ export function FooterScene({ children }: { children?: ReactNode }) {
       <div
         ref={stackRef}
         data-visible={stackVisible ? "true" : undefined}
-        className={`${styles.stack} relative z-10 mx-auto flex max-w-[var(--frame-max-w)] flex-col items-center px-6 pt-14 sm:pt-20`}
+        className={`${styles.stack} relative z-10 mx-auto flex max-w-[var(--frame-max-w)] flex-col items-center px-6 ${compact ? "pt-6" : "pt-14 sm:pt-20"}`}
       >
         <figure className="max-w-sm text-center">
           <blockquote className="text-balance font-serif text-2xl italic leading-snug text-foreground">
@@ -142,7 +143,16 @@ export function FooterScene({ children }: { children?: ReactNode }) {
           style={{ "--item-delay": "320ms" } as CSSProperties}
         >
           <p className="text-center font-mono text-[11px] leading-relaxed tracking-[0.06em] text-muted-foreground">
-            {footerConfig.credit}
+            Built by{" "}
+            <a
+              href={xProfile.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${xProfile.handle} on X (opens in a new tab)`}
+              className="rounded-sm text-foreground/80 underline decoration-border underline-offset-4 transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            >
+              {xProfile.handle}
+            </a>
             <SiteSticker
               name="coffee"
               size="1.6em"
@@ -153,20 +163,6 @@ export function FooterScene({ children }: { children?: ReactNode }) {
           </p>
         </div>
 
-        <div
-          data-reveal=""
-          className={`${styles.item} mt-4`}
-          style={{ "--item-delay": "480ms" } as CSSProperties}
-        >
-          <a
-            href="https://github.com/AdityaKodez/adityaojha"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono text-[11px] tracking-[0.06em] text-muted-foreground/70 underline decoration-border underline-offset-4 transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-          >
-            Design adapted from Aditya Ojha&apos;s open-source portfolio (MIT)
-          </a>
-        </div>
       </div>
 
       <div

@@ -43,7 +43,7 @@ function stackLines(): string[] {
 
 function contactLines(): string[] {
   return [...socialsConfig]
-    .filter((s) => s.enabled !== false)
+    .filter((s) => s.enabled !== false && s.action !== "internal")
     .sort((a, b) => a.order - b.order)
     .map((s) => `- ${s.platform}: ${s.handle}${s.href ? ` (${s.href})` : ""}`);
 }

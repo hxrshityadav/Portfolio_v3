@@ -4,6 +4,8 @@ import {
   personalClientConfig,
   siteUrl,
 } from "@/config/site-client";
+import { setupConfig } from "@/config/setup";
+import { getEnabledBooks } from "@/config/books";
 import type {
   AboutGreetings,
   AboutItem,
@@ -106,13 +108,15 @@ export const siteConfig: PortfolioConfig = {
     ],
   },
   personal: personalClientConfig,
-  sectionOrder: ["projects", "socials", "skills", "about", "github"],
+  sectionOrder: ["projects", "blog", "skills", "github", "setup", "bookshelf", "about"],
   sectionFlags: {
     projects: true,
-    socials: true,
+    blog: true,
     skills: true,
+    setup: setupConfig.enabled,
     about: true,
     github: true,
+    bookshelf: getEnabledBooks().length > 0,
   },
   banner: bannerClientConfig,
   about: {

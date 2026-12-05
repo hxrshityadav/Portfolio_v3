@@ -5,7 +5,9 @@ import Image from "next/image";
 import { SiteSticker } from "@/components/shared/site-sticker";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { VerseText } from "@/components/verse-text";
+import { HeroSocialLinks } from "@/components/landing/hero-social-links";
 import { heroConfig } from "@/config/hero";
+import type { SocialPreview } from "@/config/types";
 import { personalClientConfig } from "@/config/site-client";
 import { trackEvent } from "@/lib/analytics";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
@@ -21,7 +23,7 @@ const locationTimeFormatter = new Intl.DateTimeFormat("en-GB", {
   hourCycle: "h23",
 });
 
-export function Hero() {
+export function Hero({ socialPreviews }: { socialPreviews: Record<string, SocialPreview> }) {
   const { vibrate } = useHaptic();
 
   // react-haptic appends a hidden switch input to <body> to trigger iOS
@@ -93,7 +95,7 @@ export function Hero() {
   }, []);
 
   return (
-    <section className="relative z-20 space-y-4 px-6 pt-0">
+    <section className="relative z-20 px-6">
       <div className="flex flex-col items-start gap-2">
         <div className="w-full min-w-0 space-y-2">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1 max-sm:justify-between">
@@ -215,6 +217,10 @@ export function Hero() {
             )}
           </p>
 
+          <HeroSocialLinks
+            previews={socialPreviews}
+            className={`${styles.socials} no-js-visible pt-3`}
+          />
         </div>
       </div>
 

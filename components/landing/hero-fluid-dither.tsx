@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-
-type RgbTriplet = [number, number, number];
+import { useEffect, useRef, type RefObject } from "react";
+import type { FluidDitherPalette } from "@/config/types";
 
 const BAYER_4X4 = [
   0, 8, 2, 10,
@@ -30,7 +29,7 @@ const IS_LITTLE_ENDIAN = (() => {
   return new Uint8Array(buf)[0] === 0x44;
 })();
 
-function packRgb([r, g, b]: RgbTriplet): number {
+function packRgb([r, g, b]: FluidDitherPalette[number]): number {
   return IS_LITTLE_ENDIAN
     ? ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0
     : ((r << 24) | (g << 16) | (b << 8) | 255) >>> 0;
@@ -85,7 +84,19 @@ function ridge1D(x: number): number {
   return n * n * n;
 }
 
-export function HeroFluidDither({ className }: { className?: string }) {
+export function HeroFluidDither({
+  className,
+  colorStops,
+  fillBackground = false,
+  logoCutout = true,
+  pointerTarget,
+}: {
+  className?: string;
+  colorStops?: FluidDitherPalette;
+  fillBackground?: boolean;
+  logoCutout?: boolean;
+  pointerTarget?: RefObject<HTMLElement | null>;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -94,12 +105,13 @@ export function HeroFluidDither({ className }: { className?: string }) {
     const context = canvas.getContext("2d");
     if (!context) return;
 
+    const pointerSurface = pointerTarget?.current ?? canvas;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let palette: Uint32Array | null = null;
+    let palette: Uint32Array | null = colorStops ? new Uint32Array(colorStops.map(packRgb)) : null;
     let cols = 0;
     let rows = 0;
     let canvasCssWidth = 0;
-    let canvasCssLeft = 0;
+    let canvasCssLeft: number | null = null;
     let imageData: ImageData | null = null;
     let pixels32: Uint32Array | null = null;
 
@@ -177,6 +189,7 @@ export function HeroFluidDither({ className }: { className?: string }) {
 
     const resizeFromDimensions = (width: number, height: number) => {
       canvasCssWidth = width;
+      canvasCssLeft = null;
       const nextCols = Math.max(1, Math.ceil(width / PIXEL_SIZE));
       const nextRows = Math.max(1, Math.ceil(height / PIXEL_SIZE));
       if (nextCols === cols && nextRows === rows && imageData) return false;
@@ -275,7 +288,9 @@ export function HeroFluidDither({ className }: { className?: string }) {
         const spike = Math.min(1, primarySpike * 0.85 + sharpSpike * 0.65 + pointerBoost);
         const edgeRow = clamped * rows;
         const scatterRows = 4.5 + spike * 5;
-        const maxRow = Math.min(rows - 1, Math.ceil(edgeRow + scatterRows));
+        const maxRow = fillBackground
+          ? rows - 1
+          : Math.min(rows - 1, Math.ceil(edgeRow + scatterRows));
         if (maxRow > globalMaxRow) globalMaxRow = maxRow;
 
         colEdgeRow[c] = edgeRow;
@@ -318,7 +333,7 @@ export function HeroFluidDither({ className }: { className?: string }) {
       for (let r = 0; r <= globalMaxRow; r++) {
         const ny = rowNy[r];
         const yPx = rowYPx[r];
-        const inLogoY = yPx < 74;
+        const inLogoY = logoCutout && yPx < 74;
         const logoDy = inLogoY ? (yPx - 36) / 30 : 0;
         const logoDySq = logoDy * logoDy;
         const topAnchor = ny < 1 / 2.6 ? (1 - ny * 2.6) * 0.24 : 0;
@@ -383,6 +398,7 @@ export function HeroFluidDither({ className }: { className?: string }) {
 
           let lit = false;
           let progress = 1;
+          let atWaveEdge = false;
 
           if (distBelow <= 0) {
             progress = r * colEdgeRowInv[c];
@@ -401,15 +417,22 @@ export function HeroFluidDither({ className }: { className?: string }) {
             lit = rawDensity * appearMask > bayer;
           } else {
             const falloff = 1 - distBelow * colScatterInv[c];
-            if (falloff > 0) {
+            atWaveEdge = falloff > 0;
+            let density = fillBackground ? 0.28 + pocket * 0.45 : 0;
+            if (atWaveEdge) {
               const rawScatter =
                 falloff *
                   falloff *
                   (0.38 + spikeStrength * 0.44) *
                   (0.35 + voidFine * 0.95) -
                 logoCut;
-              lit = rawScatter > 0 && rawScatter * appearMask > bayer;
+              density = Math.max(density, rawScatter);
             }
+            if (fillBackground) {
+              // Let the moving noise carry the colors past the crest into the backdrop.
+              progress = Math.min(1, 0.25 + pocket * 0.52 + Math.max(0, falloff) * 0.65);
+            }
+            lit = density * appearMask > bayer;
           }
 
           if (!lit) continue;
@@ -418,7 +441,7 @@ export function HeroFluidDither({ className }: { className?: string }) {
           const accentBase = spikeStrength > 0.36 ? (spikeStrength - 0.36) * 1.45 : 0;
           const accentChance =
             (accentBase > 0 ? accentBase * POW_135_LUT[(progress * 255) | 0] : 0) +
-            (distBelow > 0 && spikeStrength > 0.48 ? 0.32 : 0);
+            (atWaveEdge && spikeStrength > 0.48 ? 0.32 : 0);
 
           let packedColor: number;
           if (accentChance > bayerColor) {
@@ -554,7 +577,7 @@ export function HeroFluidDither({ className }: { className?: string }) {
 
     const handlePointerMove = (event: PointerEvent) => {
       if (reducedMotion.matches || event.pointerType !== "mouse") return;
-      if (canvasCssWidth <= 0) {
+      if (canvasCssLeft === null || canvasCssWidth <= 0) {
         const rect = canvas.getBoundingClientRect();
         canvasCssLeft = rect.left;
         canvasCssWidth = rect.width;
@@ -589,7 +612,7 @@ export function HeroFluidDither({ className }: { className?: string }) {
     );
     intersectionObserver.observe(canvas);
 
-    const themeObserver = new MutationObserver(() => {
+    const themeObserver = colorStops ? null : new MutationObserver(() => {
       pendingPaletteRead = true;
       if (reducedMotion.matches && !frameId) {
         frameId = window.requestAnimationFrame(() => {
@@ -598,7 +621,7 @@ export function HeroFluidDither({ className }: { className?: string }) {
         });
       }
     });
-    themeObserver.observe(document.documentElement, {
+    themeObserver?.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["class"],
     });
@@ -611,10 +634,10 @@ export function HeroFluidDither({ className }: { className?: string }) {
       syncPlayback();
     };
 
-    canvas.addEventListener("pointerenter", handlePointerEnter);
-    canvas.addEventListener("pointermove", handlePointerMove);
-    canvas.addEventListener("pointerleave", resetPointer);
-    canvas.addEventListener("pointercancel", resetPointer);
+    pointerSurface.addEventListener("pointerenter", handlePointerEnter);
+    pointerSurface.addEventListener("pointermove", handlePointerMove);
+    pointerSurface.addEventListener("pointerleave", resetPointer);
+    pointerSurface.addEventListener("pointercancel", resetPointer);
     document.addEventListener("visibilitychange", handleVisibilityChange);
     reducedMotion.addEventListener("change", handleMotionChange);
 
@@ -622,15 +645,15 @@ export function HeroFluidDither({ className }: { className?: string }) {
       stopLoop();
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
-      themeObserver.disconnect();
-      canvas.removeEventListener("pointerenter", handlePointerEnter);
-      canvas.removeEventListener("pointermove", handlePointerMove);
-      canvas.removeEventListener("pointerleave", resetPointer);
-      canvas.removeEventListener("pointercancel", resetPointer);
+      themeObserver?.disconnect();
+      pointerSurface.removeEventListener("pointerenter", handlePointerEnter);
+      pointerSurface.removeEventListener("pointermove", handlePointerMove);
+      pointerSurface.removeEventListener("pointerleave", resetPointer);
+      pointerSurface.removeEventListener("pointercancel", resetPointer);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       reducedMotion.removeEventListener("change", handleMotionChange);
     };
-  }, []);
+  }, [colorStops, fillBackground, logoCutout, pointerTarget]);
 
   return (
     <canvas

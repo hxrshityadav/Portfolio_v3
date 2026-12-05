@@ -23,16 +23,6 @@ export type EventMap = {
     theme: "light" | "dark";
     method: "button" | "shortcut_key";
   };
-  github_repo_clicked: {
-    repo_url: string;
-    star_count?: string | null;
-  };
-  social_handle_copied: {
-    platform: string;
-    handle: string;
-    method: "click" | "shortcut_key";
-    location?: string;
-  };
   social_link_clicked: {
     platform: string;
     url: string;

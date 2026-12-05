@@ -16,6 +16,8 @@ export const githubRepoStickers: readonly SiteStickerName[] = [
 ];
 
 export const githubSectionConfig = {
+  title: "GitHub",
+  empty: "No public contributions in the last year yet.",
   calendarLabel: "Daily GitHub contributions",
   minWeeks: 57,
   keyboardHint:
@@ -23,7 +25,7 @@ export const githubSectionConfig = {
   less: "Less",
   more: "More",
   legend: "0, 1, 2, 3, 4+ contributions",
-  unavailable: "No data available",
+  unavailable: "GitHub contributions couldn't be loaded right now.",
   contribution: "contribution",
   contributions: "contributions",
   newRepository: "New repo",

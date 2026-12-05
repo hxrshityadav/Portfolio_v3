@@ -1,13 +1,14 @@
 import type { Project } from "@/config/types";
 
 export const projectsSectionConfig = {
-  title: "Work",
+  title: "Projects",
+  upcomingTitle: "Next Project",
   liveButtonLabel: "Live site",
   sourceButtonLabel: "Source code",
 };
 
 /**
- * Every project on the site comes from this list: the Work section on the
+ * Every project on the site comes from this list: the Projects section on the
  * home page, /projects, and each /project/[id] case study (`content`,
  * written in Markdown). Descriptions follow each repository's README.
  */
@@ -41,6 +42,15 @@ When every provider is down, the API returns an error. It never makes up a sampl
     image: "/projects/resumate-dark.png",
     imageAlt: "ResuMate home page: Build your best resume",
     imageTone: "dark",
+    card: {
+      title: "ResuMate: AI Resume Builder",
+      lightImage: "/projects/resumate-light.png",
+      showLiveBadge: true,
+      hoverWavePalette: [
+        [66, 28, 19], [147, 49, 23], [239, 94, 42], [255, 180, 97], [255, 222, 163],
+      ],
+      stack: ["javascript", "react", "tailwind", "java", "spring-boot", "supabase"],
+    },
     liveUrl: "https://resumate.harshityadav.dev",
     githubUrl: "https://github.com/hxrshityadav/ResuMate",
     tags: ["React", "Spring Boot", "Java", "Supabase", "Redis", "AI"],
@@ -76,6 +86,14 @@ When every provider is down, the API returns an error. It never makes up a sampl
     image: "/projects/snipr-dark.png",
     imageAlt: "Snipr home page: Shorten links. Track clicks.",
     imageTone: "dark",
+    card: {
+      title: "Snipr: URL Shortener",
+      lightImage: "/projects/snipr-light.png",
+      hoverWavePalette: [
+        [24, 42, 87], [36, 77, 180], [70, 139, 247], [153, 208, 255], [125, 239, 242],
+      ],
+      stack: ["javascript", "react", "tailwind", "java", "spring-boot", "postgresql"],
+    },
     liveUrl: "https://snipr.harshityadav.dev",
     githubUrl: "https://github.com/hxrshityadav/URL_Shortener",
     tags: ["React", "Spring Boot", "Java", "PostgreSQL", "JWT"],
@@ -110,11 +128,17 @@ A Command Center lets you pin tools and come back to recent ones.
     image: "/projects/reel-finisher.png",
     imageAlt: "Reel Finisher home page",
     imageTone: "dark",
+    card: {
+      hoverWavePalette: [
+        [18, 49, 56], [28, 104, 116], [55, 195, 182], [153, 244, 218], [195, 169, 251],
+      ],
+      stack: ["javascript", "react", "nextjs"],
+    },
     liveUrl: "https://ai-native-editor.vercel.app",
     githubUrl: "https://github.com/hxrshityadav/AI_Native_Editor",
     tags: ["Next.js", "JavaScript", "WebCodecs", "Web Workers", "AI"],
     year: 2026,
-    status: "new",
+    status: "building",
     category: "Developer tools",
     order: 3,
     enabled: true,
