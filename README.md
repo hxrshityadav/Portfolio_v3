@@ -46,7 +46,7 @@ None are required. See `.env.example` for details.
 | --- | --- |
 | `GITHUB_TOKEN` | Optional. GitHub graph from the GraphQL API instead of public profile data |
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `VISITOR_HASH_SALT` | All-time visitor counter |
-| `VERCEL_ANALYTICS_TOKEN`, `VERCEL_TEAM_ID` | Visitor counter fallback: last 30 days from Vercel Web Analytics |
+| `VERCEL_ANALYTICS_TOKEN`, `VERCEL_TEAM_ID` | Visitor counter fallback: all available history from Vercel Web Analytics |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Google Search Console verification tag |
 
 ## GitHub contributions
@@ -66,7 +66,7 @@ The footer pill shows "Say hi to +N peeps".
 - **Counted once.** A browser reports itself at most once per tab session, and an ID that's already stored is never counted again, so refreshes, navigation and concurrent requests can't inflate it.
 - **Filtered.** Only production traffic counts. Bots (by user agent) and requests from other sites are ignored, and one IP can add at most 5 new visitors a day.
 - **An estimate.** Clearing cookies, or using another browser or device, counts as a new visitor. Page views and sessions aren't counted; use Vercel Web Analytics for those.
-- **Sources.** With Upstash configured, the count is all-time unique visitors from the day Redis was connected. Until then it shows Vercel Web Analytics' visitors for the last 30 days, labelled "this month". With neither, the pill just says "Say hi" with no number.
+- **Sources.** With Upstash configured, the count is all-time unique visitors from the day Redis was connected. Until then it shows the total visitors across the project's available Vercel Web Analytics history. With neither, the pill just says "Say hi" with no number.
 
 **Set up the all-time count:** Vercel project → Storage (Marketplace) → Upstash for Redis → create a free database and connect it to this project (this adds the URL and token variables). Add `VISITOR_HASH_SALT` with a long random value, then redeploy.
 

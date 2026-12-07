@@ -18,7 +18,7 @@
  *
  * Sources, in order:
  * 1. Upstash Redis (all-time unique visitors since the counter went live).
- * 2. Vercel Web Analytics (visitors in the last 30 days; Hobby keeps 1 month).
+ * 2. Vercel Web Analytics (visitors across the project's available history).
  */
 
 import { createHash, randomUUID } from "node:crypto";
@@ -26,12 +26,11 @@ import { createHash, randomUUID } from "node:crypto";
 export const VISITOR_COOKIE = "hy_vid";
 const VISITOR_SET = "visitors:ids";
 const NEW_VISITORS_PER_IP_PER_DAY = 5;
-const VERCEL_WINDOW_DAYS = 30;
 
 export type VisitorCount = {
   count: number;
-  /** "all-time" from Redis, "last-30-days" from Vercel Web Analytics. */
-  scope: "all-time" | "last-30-days";
+  scope: "all-time";
+  source: "redis" | "vercel-analytics";
 };
 
 type RedisConfig = { url: string; token: string };
@@ -99,7 +98,7 @@ export async function recordVisitor(visitorId: string, isNewId: boolean, ip: str
     ]);
     if (created > NEW_VISITORS_PER_IP_PER_DAY) {
       const [count] = await redis<[number]>(config, [["SCARD", VISITOR_SET]]);
-      return { count, scope: "all-time" };
+      return { count, scope: "all-time", source: "redis" };
     }
   }
 
@@ -107,7 +106,7 @@ export async function recordVisitor(visitorId: string, isNewId: boolean, ip: str
     ["SADD", VISITOR_SET, hash(visitorId)],
     ["SCARD", VISITOR_SET],
   ]);
-  return { count, scope: "all-time" };
+  return { count, scope: "all-time", source: "redis" };
 }
 
 async function vercelVisitors(): Promise<VisitorCount | null> {
@@ -115,14 +114,7 @@ async function vercelVisitors(): Promise<VisitorCount | null> {
   const projectId = process.env.VERCEL_PROJECT_ID;
   if (!token || !projectId) return null;
 
-  // Vercel requires both dates for a custom range and includes both UTC days.
-  const now = new Date();
-  const since = new Date(now.getTime() - (VERCEL_WINDOW_DAYS - 1) * 86_400_000);
-  const params = new URLSearchParams({
-    projectId,
-    since: since.toISOString().slice(0, 10),
-    until: now.toISOString().slice(0, 10),
-  });
+  const params = new URLSearchParams({ projectId });
   if (process.env.VERCEL_TEAM_ID) params.set("teamId", process.env.VERCEL_TEAM_ID);
 
   const response = await fetch(`https://api.vercel.com/v1/query/web-analytics/visits/count?${params}`, {
@@ -133,7 +125,9 @@ async function vercelVisitors(): Promise<VisitorCount | null> {
   if (!response.ok) throw new Error(`Vercel Web Analytics returned ${response.status}`);
   const json = (await response.json()) as { data?: { visitors?: number } };
   const visitors = json.data?.visitors;
-  return typeof visitors === "number" ? { count: visitors, scope: "last-30-days" } : null;
+  return typeof visitors === "number"
+    ? { count: visitors, scope: "all-time", source: "vercel-analytics" }
+    : null;
 }
 
 /** The number to display. Null when no source is configured or reachable. */
@@ -142,7 +136,7 @@ export async function getVisitorCount(): Promise<VisitorCount | null> {
   if (config) {
     try {
       const [count] = await redis<[number]>(config, [["SCARD", VISITOR_SET]]);
-      return { count, scope: "all-time" };
+      return { count, scope: "all-time", source: "redis" };
     } catch (error) {
       console.error("Visitor count: Redis unavailable.", error);
     }

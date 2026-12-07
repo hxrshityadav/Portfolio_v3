@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { SiteSticker } from "@/components/shared/site-sticker";
+import type { VisitorCount } from "@/lib/visitors";
 
 /* Odometer digits roll inside a fixed-height cell with a subtle spring settle
    so the counter speaks the site's motion language without a JS runtime. */
@@ -39,13 +40,11 @@ function Digit({ digit, rolled }: { digit: number; rolled: boolean }) {
 
 export function VisitorCounterOdometer({
   visitors,
-  scope = "all-time",
+  source,
 }: {
   visitors: number;
-  /** "last-30-days" adds "this month", so a rolling number is labelled honestly. */
-  scope?: "all-time" | "last-30-days";
+  source: VisitorCount["source"];
 }) {
-  const suffix = scope === "last-30-days" ? " this month" : "";
   const [rolled, setRolled] = useState(false);
   const chars = visitors.toLocaleString("en-US").split("");
 
@@ -56,7 +55,7 @@ export function VisitorCounterOdometer({
 
   return (
     <p
-      title={scope === "all-time" ? "Unique visitors since launch" : "Visitors in the last 30 days (Vercel Web Analytics)"}
+      title={source === "redis" ? "Unique visitors since the counter launched" : "Visitors since Web Analytics was enabled"}
       className="liquid-glass flex flex-wrap items-center justify-center rounded-full px-5 py-1.5 font-mono text-[11px] tracking-[0.15em] text-muted-foreground"
     >
       {/* The odometer stacks all numerals 0-9 per column to animate the roll,
@@ -91,10 +90,10 @@ export function VisitorCounterOdometer({
             ),
           )}
         </span>
-        <span className="ml-1.5">peeps{suffix}</span>
+        <span className="ml-1.5">peeps</span>
       </span>
       <span className="sr-only">
-        Say hi to {visitors.toLocaleString("en-US")} visitors{suffix}
+        Say hi to {visitors.toLocaleString("en-US")} visitors
       </span>
     </p>
   );

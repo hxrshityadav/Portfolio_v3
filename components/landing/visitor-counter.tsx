@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import { VisitorCounterOdometer } from "@/components/landing/visitor-counter-odometer";
 import { SiteSticker } from "@/components/shared/site-sticker";
+import type { VisitorCount } from "@/lib/visitors";
 
-type VisitorResponse = { count: number | null; scope?: "all-time" | "last-30-days" };
+type VisitorResponse = VisitorCount | { count: null };
 
 const REPORTED_KEY = "hy_visit_reported";
 
@@ -24,9 +25,9 @@ function loadCount(): Promise<VisitorResponse> {
   pending = fetch("/api/visitors", { method: reported ? "GET" : "POST" })
     .then((response) => (response.ok ? response.json() : { count: null }))
     .then((data: VisitorResponse) => {
-      // Only an answer from the all-time store means this visit was handled.
+      // Only an answer from Redis means the counter handled this visit.
       // Otherwise (not configured, outage) report again next session.
-      if (data.scope === "all-time") {
+      if (data.count !== null && data.source === "redis") {
         try {
           sessionStorage.setItem(REPORTED_KEY, "1");
         } catch {}
@@ -66,5 +67,5 @@ export function VisitorCounter() {
     );
   }
 
-  return <VisitorCounterOdometer visitors={data.count} scope={data.scope} />;
+  return <VisitorCounterOdometer visitors={data.count} source={data.source} />;
 }
