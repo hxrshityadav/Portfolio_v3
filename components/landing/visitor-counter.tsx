@@ -39,7 +39,7 @@ function loadCount(): Promise<VisitorResponse> {
 }
 
 /**
- * "Say hi to +N peeps". Counts this browser once per tab session (the server
+ * Counts this browser once per tab session (the server
  * decides whether it is a new visitor) and shows the total. Without a
  * configured source it shows a plain greeting, never a made-up number.
  */

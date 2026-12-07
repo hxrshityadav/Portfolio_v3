@@ -60,7 +60,7 @@ If GitHub can't be reached, the section shows a short notice instead of the grap
 
 ## Visitor counter
 
-The footer pill shows "Say hi to +N peeps".
+The footer pill shows the visitor total, such as "867 visitors".
 
 - **One visitor = one browser.** A random ID is kept in a first-party, HTTP-only cookie (`hy_vid`, 1 year). Redis stores only a salted hash of that ID, so there's no IP address, user agent or fingerprint.
 - **Counted once.** A browser reports itself at most once per tab session, and an ID that's already stored is never counted again, so refreshes, navigation and concurrent requests can't inflate it.
