@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { SiteSticker } from "@/components/shared/site-sticker";
 import type { VisitorCount } from "@/lib/visitors";
 
 /* Odometer digits roll inside a fixed-height cell with a subtle spring settle
@@ -62,6 +63,7 @@ export function VisitorCounterOdometer({
           so assistive tech / crawlers would otherwise read the entire digit
           wheel. Hide the animated visual and expose the real number below. */}
       <span aria-hidden="true" className="flex flex-wrap items-center justify-center gap-x-1.5">
+        <SiteSticker name="app-badge" width={37} height={18} loading="lazy" className="shrink-0" aria-hidden="true" />
         {/* tracking-normal plus an explicit gap: the digits are separate flex
             items, so inherited letter-spacing would space them unevenly. The
             gap mirrors the 0.15em rhythm of the surrounding text. */}
