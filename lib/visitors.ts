@@ -115,8 +115,14 @@ async function vercelVisitors(): Promise<VisitorCount | null> {
   const projectId = process.env.VERCEL_PROJECT_ID;
   if (!token || !projectId) return null;
 
-  const since = new Date(Date.now() - VERCEL_WINDOW_DAYS * 86_400_000).toISOString().slice(0, 10);
-  const params = new URLSearchParams({ projectId, since });
+  // Vercel requires both dates for a custom range and includes both UTC days.
+  const now = new Date();
+  const since = new Date(now.getTime() - (VERCEL_WINDOW_DAYS - 1) * 86_400_000);
+  const params = new URLSearchParams({
+    projectId,
+    since: since.toISOString().slice(0, 10),
+    until: now.toISOString().slice(0, 10),
+  });
   if (process.env.VERCEL_TEAM_ID) params.set("teamId", process.env.VERCEL_TEAM_ID);
 
   const response = await fetch(`https://api.vercel.com/v1/query/web-analytics/visits/count?${params}`, {
